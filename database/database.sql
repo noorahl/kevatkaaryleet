@@ -329,3 +329,43 @@ INSERT INTO Restaurant (info_text_fi, info_text_eng, phone_number, name, address
 ('Tervetuloa nauttimaan aidon kiinalaisen keittiön herkullisista mauista Tampereen sydämessä! Ravintolamme tarjoaa monipuolisen valikoiman perinteisiä kiinalaisia ruokia, joissa yhdistyvät tuoreet raaka-aineet, huolella valmistetut annokset ja ainutlaatuiset maut.', 'Discover the delicious flavors of authentic Chinese cuisine in the heart of Tampere! Our restaurant offers a wide selection of traditional Chinese dishes, prepared with fresh ingredients, care, and passion.', '040 4467644', 'Kevätkääryle', 'Vuolteenkatu 1, 33100 Tampere', 'kevätkääryleTampere@gmail.com', 'ma-su klo 10-20'),
 ('Tervetuloa nauttimaan aidon kiinalaisen keittiön herkullisista mauista Oulun sydämessä! Ravintolamme tarjoaa monipuolisen valikoiman perinteisiä kiinalaisia ruokia, joissa yhdistyvät tuoreet raaka-aineet, huolella valmistetut annokset ja ainutlaatuiset maut.', 'Discover the delicious flavors of authentic Chinese cuisine in the heart of Oulu! Our restaurant offers a wide selection of traditional Chinese dishes, prepared with fresh ingredients, care, and passion.', '040 5793274', 'Kevätkääryle', 'Isokatu 25, 90100 Oulu', 'kevätkääryleOulu@gmail.com', 'ma-su klo 10-20'),
 ('Tervetuloa nauttimaan aidon kiinalaisen keittiön herkullisista mauista Turun sydämessä! Ravintolamme tarjoaa monipuolisen valikoiman perinteisiä kiinalaisia ruokia, joissa yhdistyvät tuoreet raaka-aineet, huolella valmistetut annokset ja ainutlaatuiset maut.', 'Discover the delicious flavors of authentic Chinese cuisine in the heart of Turku! Our restaurant offers a wide selection of traditional Chinese dishes, prepared with fresh ingredients, care, and passion.', '040 8838754', 'Kevätkääryle', 'Yliopistonkatu 20, 20100 Turku', 'kevätkääryleTurku@gmail.com', 'ma-su klo 10-20');
+
+/* Ravintolakohtainen menu */
+DELETE FROM Restaurant_Food;
+
+/* Lisätään kaikki ruoat jokaiseen ravintolaan */
+INSERT INTO Restaurant_Food (restaurant_id, food_id)
+SELECT r.restaurant_id, f.food_id
+FROM Restaurant r
+CROSS JOIN Food f;
+
+/* Poista alkuruokia, pääruokia, jälkiruokia sekä juomia jokaisesta ravintolasta */
+
+/* Espoosta poistettu:
+Kana-maissikeitto, Naudanliha Chop Suey, Porsaanliha Kung Po, Fanta 0,33L, Mansikka pillimehu 0,2L*/
+DELETE FROM Restaurant_Food
+WHERE restaurant_id = 1 AND food_id IN (3, 8, 15, 21, 23);
+
+/* Helsingistä poistettu:
+Kana Kevätkääryleet 4KPL, Kana-maissikeitto, Peking naudanlihaa, Tofua Chilikastikkeessa,
+Paahdettua porsaanlihaa grillikastikkeessa, Paistettua vaniljajäätelöä, Kivennäisvesi 0,33L*/
+DELETE FROM Restaurant_Food
+WHERE restaurant_id = 2 AND food_id IN (2, 3, 7, 10, 13, 17, 22);
+
+/* Tampereelta poistettu:
+Kasvis Kevätkääryleet 4KPL, Kana Kung Po, Naudanlihaa Satay-kastikkeessa,
+Friteerattua porsaanlihaa hapanimeläkastikkeessa, Mangovanukas */
+DELETE FROM Restaurant_Food
+WHERE restaurant_id = 3 AND food_id IN (1, 5, 9, 14, 18);
+
+/* Oulusta poistettu:
+Kasvis Kevätkääryleet 4KPL, Kana Kevätkääryleet 4KPL, Paistettua riisiä kanaa ja vihanneksia,
+Vihanneksia ja cashewpähkinöitä, Friteerattua banaania, Coca-cola ZERO 0,33L, Fanta 0,33L*/
+DELETE FROM Restaurant_Food
+WHERE restaurant_id = 4 AND food_id IN (1, 2, 6, 12, 16, 20, 21);
+
+/* Turusta poistettu:
+Kana-maissikeitto, Kantonin kanaa hapanimeläkastikkeessa, Paistettua tofua wok-vihanneksilla,
+Porsaanliha Kung Po, Coca-cola 0,33L */
+DELETE FROM Restaurant_Food
+WHERE restaurant_id = 5 AND food_id IN (3, 4, 11, 15, 19);

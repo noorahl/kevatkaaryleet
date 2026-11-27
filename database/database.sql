@@ -65,13 +65,13 @@ CREATE TABLE Restrictions (
     name_eng VARCHAR(50)
 );
 
-/* ANNOUNCEMENT TABLE*/
+/* ANNOUNCEMENT TABLE */
 
 CREATE TABLE Announcement (
 	announcement_id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
 	title VARCHAR(100) NOT NULL,
 	content VARCHAR(500) NOT NULL,
-	announcement_date Date NOT NULL DEFAULT CURRENT_DATE,
+	announcement_date DATE NOT NULL DEFAULT CURRENT_DATE,
 	restaurant_id INT NOT NULL,
 
 	CONSTRAINT fk_restaurant_announcement
@@ -124,7 +124,7 @@ CREATE TABLE Restaurant_Food (
 	REFERENCES Food(food_id)
 );
 
-/*USER_FAVOURITE_FOOD TABLE*/
+/* USER_FAVOURITE_FOOD TABLE */
 
 CREATE TABLE User_favourite_Food (
 	user_id INT NOT NULL,
@@ -162,7 +162,7 @@ CREATE TABLE `Order` (
 
 	CONSTRAINT fk_Order_status
 	FOREIGN KEY (status_id)
-	REFERENCES Order_status(order_status_id)
+	REFERENCES Order_Status(order_status_id)
 );
 
 /* ORDER HISTORY TABLE */
@@ -214,7 +214,7 @@ CREATE TABLE Food_Restrictions (
     REFERENCES Restrictions(restriction_id)
 );
 
-/* Discounts table */
+/* DISCOUNTS TABLE */
 
 CREATE TABLE Discounts (
 	discount_id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
@@ -292,7 +292,7 @@ INSERT INTO Food (name_fi, name_eng, description_fi, description_eng, is_availab
 /* Jälkiruuat (Category ID 3) */
 ('Friteerattua banaania', 'Deep Fried Banana', 'Kullanruskeaksi friteerattua banaania, joka on pinnalta rapeaa ja sisältä ihanan pehmeää.', 'Golden deep-fried banana, crispy on the outside and deliciously soft on the inside.', TRUE, 5.50, 3),
 ('Paistettua vaniljajäätelöä', 'Fried Vanilla Ice Cream', 'Rapeaksi paneroitua ja nopeasti paistettua vaniljajäätelöä, tarjoiltuna kinuskikastikkeen kera.', 'Crispy breaded and quick-fried vanilla ice cream, served with caramel sauce.', TRUE, 6.50, 3),
-('Mangovanukas', 'Mango Pudding', 'Silkkisen pehmeä ja raikas mangon makuinen vanukas, tarjoiltuna tuoreen mangon kanssa.', 'Silky smooth and refreshing mango-flavored pudding, served with fresh mango.', TRUE, 5.90, 3),-- ==========================================
+('Mangovanukas', 'Mango Pudding', 'Silkkisen pehmeä ja raikas mangon makuinen vanukas, tarjoiltuna tuoreen mangon kanssa.', 'Silky smooth and refreshing mango-flavored pudding, served with fresh mango.', TRUE, 5.90, 3),
 
 /* Juomat (Category ID 4) */
 ('Coca-cola 0,33L', 'Coca-cola 0,33L', NULL, NULL, TRUE, 3.90, 4),

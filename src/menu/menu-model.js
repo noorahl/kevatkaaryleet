@@ -25,6 +25,18 @@ const listFoodsByRestaurant = async (restaurantId, restrictionCode = null) => {
     `;
   }
 
+  sql += " WHERE rf.restaurant_id = ?";
+  params.push(restaurantId);
 
+  if (restrictionCode !== null) {
+    sql += " AND r.code = ?";
+    params.push(restrictionCode);
+  }
+
+  sql += " ORDER BY f.category_id, f.food_id";
+
+  const [rows] = await promisePool.query(sql, params);
+  return rows;
+};
 
 export { listFoodsByRestaurant };

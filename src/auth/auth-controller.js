@@ -3,7 +3,17 @@ import bcrypt from "bcrypt";
 import { addUser, findUserByUsername } from "./auth-model.js";
 import "dotenv/config";
 
-const postLogin = async (req, res) => {
+/**
+ * Authenticates user and generates JWT.
+ *
+ * @async
+ *
+ * @param {import("express").Request} req Express request containing username and password.
+ * @param {import("express").Response} res Express response object.
+ * @param {import("express").NextFunction} next Express next middleware function.
+ * @returns {Promise<void>} Sends the authenticated user and JWT, or forwards an error.
+ */
+const postLogin = async (req, res, next) => {
   const user = await findUserByUsername(req.body.username);
 
   console.log(user);
@@ -38,6 +48,17 @@ const postLogin = async (req, res) => {
   res.json({ user: userWithNoPassword, token });
 };
 
+/**
+ * Registers new user and saves their data to the database.
+ * User's password is hashed before storing.
+ *
+ * @async
+ *
+ * @param {import("express").Request} req Express request containing username, email and password.
+ * @param {import("express").Response} res Express response object.
+ * @param {import("express").NextFunction} next Express next middleware function.
+ * @returns {Promise<void>} Sends a success response or forwards an error.
+ */
 const postUser = async (req, res) => {
   if (!req.body) {
     const error = new Error("No user data!");
@@ -62,6 +83,13 @@ const postUser = async (req, res) => {
   res.status(201).json({ message: "User added successfully", User: userId });
 };
 
+/**
+ * Logs out the user.
+ *
+ * @param {import("express").Request} req Express request object.
+ * @param {import("express").Response} res Express response object.
+ * @returns {void} sends a logout success message.
+ */
 const postLogout = (req, res) => {
   res.json({ message: "Logout successfull!" });
 };

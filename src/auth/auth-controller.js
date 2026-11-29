@@ -53,7 +53,7 @@ const postLogin = async (req, res, next) => {
 };
 
 /**
- * Registers new user and saves their data to the database.
+ * Registers new user, saves their data to the database and generates a JWT.
  * User's password is hashed before storing.
  *
  * @async
@@ -61,7 +61,7 @@ const postLogin = async (req, res, next) => {
  * @param {import("express").Request} req Express request containing username, email and password.
  * @param {import("express").Response} res Express response object.
  * @param {import("express").NextFunction} next Express next middleware function.
- * @returns {Promise<void>} Sends a success response or forwards an error.
+ * @returns {Promise<void>} Sends a success response containing the user and JWT, or forwards an error.
  */
 const postUser = async (req, res, next) => {
   if (!req.body) {
@@ -84,7 +84,19 @@ const postUser = async (req, res, next) => {
     return next(new Error(userId.error));
   }
 
-  res.status(201).json({ message: "User added successfully", User: userId });
+  const user = {
+    user_id: userId,
+    username,
+    email,
+  };
+
+  const token = jwt.sign(user, process.env.JWT_SECRET, {
+    expiresIn: "24h",
+  });
+
+  res
+    .status(201)
+    .json({ message: "User added successfully", User: user, token });
 };
 
 /**

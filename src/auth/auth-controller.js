@@ -1,6 +1,10 @@
 import jwt from "jsonwebtoken";
 import bcrypt from "bcrypt";
-import { addUser, findUserByUsername } from "./auth-model.js";
+import {
+  addUser,
+  findUserByUsername,
+  checkIfUsernameExists,
+} from "./auth-model.js";
 import "dotenv/config";
 
 /**
@@ -59,7 +63,7 @@ const postLogin = async (req, res, next) => {
  * @param {import("express").NextFunction} next Express next middleware function.
  * @returns {Promise<void>} Sends a success response or forwards an error.
  */
-const postUser = async (req, res) => {
+const postUser = async (req, res, next) => {
   if (!req.body) {
     const error = new Error("No user data!");
     error.status = 400;
@@ -94,4 +98,26 @@ const postLogout = (req, res) => {
   res.json({ message: "Logout successfull!" });
 };
 
-export { postLogin, postLogout, postUser };
+/**
+ * Checks whether the username already exists.
+ *
+ * @async
+ *
+ * @param {import("express").Request} req Express request containing username.
+ * @param {import("express").Response} res Express response object.
+ * @param {import("express").NextFunction} next Express next middleware function.
+ * @returns {Promise<void>} Sends username availability or forwards an error.
+ */
+const postUserCheck = async (req, res, next) => {
+  try {
+    const { username } = req.body;
+
+    const exists = await checkIfUsernameExists(username);
+
+    res.json({ available: exists });
+  } catch (error) {
+    next(error);
+  }
+};
+
+export { postLogin, postLogout, postUser, postUserCheck };

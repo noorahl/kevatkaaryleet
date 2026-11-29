@@ -3,3 +3,25 @@
 
 ### get all restaurants
 GET {{apiUrl}}/restaurants
+
+### Register user
+POST {{apiUrl}}/auth/register
+Content-Type: application/json
+
+{
+    "username": "maiju",
+    "email": "maiju@gmai.co",
+    "password": "Maiju1//"
+}
+
+### Login user
+POST {{apiUrl}}/auth/login
+Content-Type: application/json
+
+{
+    "username": "maiju",
+    "password": "Maiju1//"
+}
+
+### Logout user
+GET {{apiUrl}}/auth/logout

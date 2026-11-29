@@ -4,6 +4,14 @@
 ### get all restaurants
 GET {{apiUrl}}/restaurants
 
+### Check if username exists
+POST {{apiUrl}}/auth/usernameExists
+Content-Type: application/json
+
+{
+    "username": "maiju"
+}
+
 ### Register user
 POST {{apiUrl}}/auth/register
 Content-Type: application/json

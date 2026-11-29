@@ -1,6 +1,16 @@
 import { listFoodsByRestaurant } from "./menu-model.js";
 
-// Hakee tietyn ravintolan ruokalistan JSON-muodossa
+/**
+ * Get a restaurant's menu, optionally filtered by dietary restriction.
+ *
+ * Validates the restaurant ID and restriction query parameter before querying
+ * the menu model. Sends a JSON response with the matching foods or an error.
+ *
+ * @param {import("express").Request} req Express request containing
+ *   `restaurantId` and an optional `restriction` query parameter.
+ * @param {import("express").Response} res Express response.
+ * @returns {Promise<void>} Resolves after sending the response.
+ */
 const getMenuByRestaurant = async (req, res) => {
   try {
     const restaurantId = Number(req.params.restaurantId);

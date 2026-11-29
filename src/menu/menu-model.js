@@ -1,6 +1,18 @@
 import promisePool from "../../utils/database.js";
 
-// Hakee tietyn ravintolan ruokalistan, valinnaisesti ruokavaliolla suodatettuna.
+/**
+ * Fetch foods associated with a restaurant, optionally filtered by restriction.
+ *
+ * Each returned row includes the food columns and the Finnish and English
+ * category names. When a restriction is provided, only foods associated with
+ * that restriction are returned.
+ *
+ * @param {number} restaurantId ID of the restaurant.
+ * @param {string|null} [restrictionCode=null] Restriction code, such as `L`,
+ *   `G`, or `V`; pass `null` to return foods without restriction filtering.
+ * @returns {Promise<Array<Object>>} Matching food rows from the database.
+ * @throws {Error} If the database query fails.
+ */
 const listFoodsByRestaurant = async (restaurantId, restrictionCode = null) => {
   let sql = `
     SELECT DISTINCT
@@ -15,7 +27,7 @@ const listFoodsByRestaurant = async (restaurantId, restrictionCode = null) => {
   `;
   const params = [];
 
-  // Liitetään ruokavaliotaulut vain, jos käyttäjä käyttää filttereitä(esim. ?restriction=L)
+  // Join restriction tables only when filtering by a restriction.
   if (restrictionCode !== null) {
     sql += `
       INNER JOIN Food_Restrictions fr

@@ -1,5 +1,11 @@
 import promisePool from "../../utils/database.js";
 
+/**
+ * Adds a new user to the database.
+ *
+ * @param {Object} user User information containing username, email and password.
+ * @returns {Promise<{user_id: number}|Boolean>} New user's ID or false if insertion fails.
+ */
 const addUser = async (user) => {
   const { username, email, password } = user;
 
@@ -19,10 +25,14 @@ const addUser = async (user) => {
   return { user_id: rows.insertId };
 };
 
+/**
+ * Finds user by username.
+ *
+ * @param {String} username The user's username you want to find.
+ * @returns {Promise<Object|false>} User object or false if insertion fails.
+ */
 const findUserByUsername = async (user) => {
-  const sql = `SELECT *
-              FROM user
-              WHERE username = ?`;
+  const sql = `SELECT * FROM user WHERE username = ?`;
 
   const value = [user];
 

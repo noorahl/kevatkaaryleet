@@ -45,4 +45,23 @@ const findUserByUsername = async (user) => {
   return rows[0];
 };
 
-export { addUser, findUserByUsername };
+/**
+ *
+ * @param {String} username User's username.
+ * @returns {Promise<boolean>} Whether the username exists.
+ */
+const checkIfUsernameExists = async (username) => {
+  const sql = `SELECT * FROM user WHERE username = ?`;
+
+  const value = [username];
+
+  const [rows] = await promisePool.execute(sql, value);
+
+  if (rows.length === 0) {
+    return false;
+  }
+
+  return true;
+};
+
+export { addUser, findUserByUsername, checkIfUsernameExists };

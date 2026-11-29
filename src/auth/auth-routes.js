@@ -1,10 +1,27 @@
 import express from "express";
-import { postLogin, postUser, postLogout } from "./auth-controller.js";
+import {
+  postLogin,
+  postUser,
+  postLogout,
+  postUserCheck,
+} from "./auth-controller.js";
 import { body } from "express-validator";
 import { authenticateToken } from "../middlewares/authentication.js";
 import { validationErrors } from "../middlewares/error-handlers.js";
 
 const authRouter = express.Router();
+
+/**
+ * @api {post} /auth/usernameExists If the username exists.
+ * @apiName PostUsernameExists
+ * @apiGroup Auth
+ * @apiDescription Checks if the username exists in database.
+ *
+ * @apiBody {String} username Username to check.
+ *
+ * @apiSuccess {String} available Whether the username is available.
+ */
+authRouter.route("/usernameExists").post(postUserCheck);
 
 /**
  * @api {post} /auth/login User login

@@ -86,6 +86,7 @@ CREATE TABLE Food (
 	name_eng VARCHAR(100) NOT NULL,
 	description_fi VARCHAR(500),
 	description_eng VARCHAR(500),
+	image_url VARCHAR(255) NULL DEFAULT NULL,
 	is_available BOOLEAN,
 	price DOUBLE NOT NULL,
 	category_id INT NOT NULL,

@@ -64,4 +64,24 @@ const checkIfUsernameExists = async (username) => {
   return true;
 };
 
-export { addUser, findUserByUsername, checkIfUsernameExists };
+/**
+ * Fetches user data by user ID.
+ *
+ * @param {number} userId The user's ID from JWT.
+ * @returns {Promise<Object|false>} User object or false if insertion fails.
+ */
+const findUserById = async (userId) => {
+  const sql = `SELECT * FROM user WHERE user_id = ?`;
+
+  const value = [userId];
+
+  const [rows] = await promisePool.execute(sql, value);
+
+  if (rows.length === 0) {
+    return false;
+  }
+
+  return rows[0];
+};
+
+export { addUser, findUserByUsername, checkIfUsernameExists, findUserById };

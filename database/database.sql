@@ -291,16 +291,16 @@ INSERT INTO Food (name_fi, name_eng, description_fi, description_eng, image_url,
 ('Porsaanliha Kung Po', 'Pork Kung Po', 'Mehevää porsaanlihaa wokattuna chilin, valkosipulin, kasvisten ja cashewpähkinöiden kanssa mausteisessa kastikkeessa.', 'Tender pork stir-fried with chili, garlic, vegetables and cashew nuts in a spicy sauce.', '/images/porsas-kung-po.webp', TRUE, 18.50, 2),
 
 /* Jälkiruuat (Category ID 3) */
-('Friteerattua banaania', 'Deep Fried Banana', 'Kullanruskeaksi friteerattua banaania, joka on pinnalta rapeaa ja sisältä ihanan pehmeää.', 'Golden deep-fried banana, crispy on the outside and deliciously soft on the inside.', TRUE, 5.50, 3),
-('Paistettua vaniljajäätelöä', 'Fried Vanilla Ice Cream', 'Rapeaksi paneroitua ja nopeasti paistettua vaniljajäätelöä, tarjoiltuna kinuskikastikkeen kera.', 'Crispy breaded and quick-fried vanilla ice cream, served with caramel sauce.', TRUE, 6.50, 3),
-('Mangovanukas', 'Mango Pudding', 'Silkkisen pehmeä ja raikas mangon makuinen vanukas, tarjoiltuna tuoreen mangon kanssa.', 'Silky smooth and refreshing mango-flavored pudding, served with fresh mango.', TRUE, 5.90, 3),
+('Friteerattua banaania', 'Deep Fried Banana', 'Kullanruskeaksi friteerattua banaania, joka on pinnalta rapeaa ja sisältä ihanan pehmeää.', 'Golden deep-fried banana, crispy on the outside and deliciously soft on the inside.', '/images/friteerattu-banaani.webp', TRUE, 5.50, 3),
+('Paistettua vaniljajäätelöä', 'Fried Vanilla Ice Cream', 'Rapeaksi paneroitua ja nopeasti paistettua vaniljajäätelöä, tarjoiltuna kinuskikastikkeen kera.', 'Crispy breaded and quick-fried vanilla ice cream, served with caramel sauce.', '/images/paistettu_vaniljajaatelo.jpg', TRUE, 6.50, 3),
+('Mangovanukas', 'Mango Pudding', 'Silkkisen pehmeä ja raikas mangon makuinen vanukas, tarjoiltuna tuoreen mangon kanssa.', 'Silky smooth and refreshing mango-flavored pudding, served with fresh mango.', '/images/mangovanukas.jpg', TRUE, 5.90, 3),
 
 /* Juomat (Category ID 4) */
-('Coca-cola 0,33L', 'Coca-cola 0,33L', NULL, NULL, TRUE, 3.90, 4),
-('Coca-cola ZERO 0,33L', 'Coca-cola ZERO 0,33L', NULL, NULL, TRUE, 3.90, 4),
-('Fanta 0,33L', 'Fanta 0,33L', NULL, NULL, TRUE, 3.90, 4),
-('Kivennäisvesi 0,33L', 'Sparkling water 0,33L', NULL, NULL, TRUE, 2.90, 4),
-('Mansikka pillimehu 0,2L', 'Strawberry juice 0,2L', NULL, NULL, TRUE, 2.50, 4);
+('Coca-cola 0,33L', 'Coca-cola 0,33L', NULL, NULL, '/images/cocacola.jpg', TRUE, 3.90, 4),
+('Coca-cola ZERO 0,33L', 'Coca-cola ZERO 0,33L', NULL, NULL, '/images/coca-zero.webp', TRUE, 3.90, 4),
+('Fanta 0,33L', 'Fanta 0,33L', NULL, NULL, '/images/fanta.jpg', TRUE, 3.90, 4),
+('Kivennäisvesi 0,33L', 'Sparkling water 0,33L', NULL, NULL, '/images/kivennaisvesi.jpg', TRUE, 2.90, 4),
+('Mansikka pillimehu 0,2L', 'Strawberry juice 0,2L', NULL, NULL, '/images/mansikka-pillimehu.webp', TRUE, 2.50, 4);
 
 INSERT INTO Food_Restrictions (food_id, restriction_id) VALUES
 (1, 1),  /* Kasvis Kevätkääryleet Laktoositon */

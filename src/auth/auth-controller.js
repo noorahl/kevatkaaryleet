@@ -129,7 +129,7 @@ const postUserCheck = async (req, res, next) => {
 
     const exists = await checkIfUsernameExists(username);
 
-    res.json({ available: exists });
+    res.json({ available: !exists });
   } catch (error) {
     next(error);
   }

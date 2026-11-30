@@ -270,25 +270,25 @@ INSERT INTO Restrictions (code, name_fi, name_eng) VALUES
 ('G', 'Gluteeniton', 'Gluten-free'),
 ('V', 'Vegaani', 'Vegan');
 
-INSERT INTO Food (name_fi, name_eng, description_fi, description_eng, is_available, price, category_id) VALUES
+INSERT INTO Food (name_fi, name_eng, description_fi, description_eng, image_url, is_available, price, category_id) VALUES
 /* Alkuruuat (Category ID 1) */
-('Kasvis Kevätkääryleet 4KPL', 'Vegetable Spring Rolls 4PCS', 'Rapeaksi paistettuja kevätkääryleitä, joiden täytteenä on tuoreita vihanneksia.', 'Crispy fried spring rolls filled with mix of fresh vegetables.', TRUE, 6.50, 1),
-('Kana Kevätkääryleet 4KPL', 'Chicken Spring Rolls 4PCS', 'Rapeita kevätkääryleitä, jotka on täytetty kanalla ja kasviksilla.', 'Crispy spring rolls filled with chicken and vegetables.', TRUE, 6.50, 1),
-('Kana-maissikeitto', 'Chicken-Sweet Corn Soup', 'Keitto, jossa on kanaa, maissia ja maustettua lientä.', 'Soup with chicken, sweet corn and seasoned broth.', TRUE, 8.50, 1),
+('Kasvis Kevätkääryleet 4KPL', 'Vegetable Spring Rolls 4PCS', 'Rapeaksi paistettuja kevätkääryleitä, joiden täytteenä on tuoreita vihanneksia.', 'Crispy fried spring rolls filled with mix of fresh vegetables.', '/images/kasvis_kevatkaaryle.jpg', TRUE, 6.50, 1),
+('Kana Kevätkääryleet 4KPL', 'Chicken Spring Rolls 4PCS', 'Rapeita kevätkääryleitä, jotka on täytetty kanalla ja kasviksilla.', 'Crispy spring rolls filled with chicken and vegetables.', '/images/kana_kevatkaaryle.webp', TRUE, 6.50, 1),
+('Kana-maissikeitto', 'Chicken-Sweet Corn Soup', 'Keitto, jossa on kanaa, maissia ja maustettua lientä.', 'Soup with chicken, sweet corn and seasoned broth.', '/images/kana-maissi-keitto.jpg', TRUE, 8.50, 1),
 
 /* Pääruuat (Category ID 2) */
-('Kantonin kanaa hapanimeläkastikkeessa', 'Cantonese Chicken in Sweet and Sour Sauce', 'Rapeaksi paistettua kanaa tarjoiltuna herkullisessa makean ja happaman kastikkeen kera.', 'Crispy fried chicken served with a delicious sweet and sour sauce.', TRUE, 18.50, 2),
-('Kana Kung Po', 'Chicken Kung Po', 'Mehevää kanaa wokattuna chilin, valkosipulin, kasvisten ja cashewpähkinöiden kanssa mausteisessa kastikkeessa.', 'Tender chicken stir-fried with chili, garlic, vegetables and cashew nuts in a spicy sauce.', TRUE, 18.50, 2),
-('Paistettua riisiä, kanaa ja vihanneksia', 'Fried Rice with Chicken and Vegetables', 'Paistettua riisiä, mehevää kanaa ja tuoreita vihanneksia kevyesti maustettuna.', 'Fried rice with tender chicken and fresh vegetables, lightly seasoned.', TRUE, 17.00, 2),
-('Peking naudanlihaa', 'Peking Beef', 'Mureaa naudanlihaa paistettuna Peking-tyylisessä makean mausteisessa kastikkeessa.', 'Tender beef stir-fried in a sweet and spicy Peking-style sauce.', TRUE, 18.50, 2),
-('Naudanliha Chop Suey', 'Beef Chop Suey', 'Wokattua naudanlihaa ja tuoreita vihanneksia herkullisessa kiinalaisessa kastikkeessa.', 'Stir-fried beef and fresh vegetables in a delicious Chinese-style sauce.', TRUE, 18.50, 2),
-('Naudanlihaa Satay-kastikkeessa', 'Beef in Satay Sauce', 'Mureaa naudanlihaa tarjoiltuna täyteläisessä ja pehmeässä maapähkinäisessä satay-kastikkeessa.', 'Tender beef served in a rich and creamy peanut satay sauce.', TRUE, 18.50, 2),
-('Tofua Chilikastikkeessa', 'Tofu in Chili Sauce', 'Paistettua tofua mausteisessa chilikastikkeessa.', 'Fried tofu served in a spicy chili sauce.', TRUE, 17.00, 2),
-('Paistettua tofua wok-vihanneksilla', 'Fried Tofu with Stir-Fried Vegetables', 'Paistettua tofua ja tuoreita wok-vihanneksia kevyesti maustettuna.', 'Fried tofu with fresh stir-fried vegetables, lightly seasoned.', TRUE, 17.00, 2),
-('Vihanneksia ja cashewpähkinöitä', 'Vegetables with Cashew Nuts', 'Tuoreita wokattuja vihanneksia ja rapeita cashewpähkinöitä kiinalaisessa kastikkeessa.', 'Fresh stir-fried vegetables and crunchy cashew nuts in Chinese-style sauce.', TRUE, 16.00, 2),
-('Paahdettua porsaanlihaa grillikastikkeessa', 'Roast Pork in Barbecue Sauce', 'Mehevää paahdettua porsaanlihaa tarjoiltuna täyteläisessä ja maukkaassa grillikastikkeessa.', 'Juicy roasted pork served with a rich and flavorful barbecue sauce.', TRUE, 18.50, 2),
-('Friteerattua porsaanlihaa hapanimeläkastikkeessa', 'Deep Fried Sweet and Sour Pork', 'Rapeaksi friteerattua porsaanlihaa makean ja happaman kastikkeen kera.', 'Crispy deep-fried pork served with a sweet and sour sauce.', TRUE, 16.00, 2),
-('Porsaanliha Kung Po', 'Pork Kung Po', 'Mehevää porsaanlihaa wokattuna chilin, valkosipulin, kasvisten ja cashewpähkinöiden kanssa mausteisessa kastikkeessa.', 'Tender pork stir-fried with chili, garlic, vegetables and cashew nuts in a spicy sauce.', TRUE, 18.50, 2),
+('Kantonin kanaa hapanimeläkastikkeessa', 'Cantonese Chicken in Sweet and Sour Sauce', 'Rapeaksi paistettua kanaa tarjoiltuna herkullisessa makean ja happaman kastikkeen kera.', 'Crispy fried chicken served with a delicious sweet and sour sauce.', '/images/kantonin-kana.webp', TRUE, 18.50, 2),
+('Kana Kung Po', 'Chicken Kung Po', 'Mehevää kanaa wokattuna chilin, valkosipulin, kasvisten ja cashewpähkinöiden kanssa mausteisessa kastikkeessa.', 'Tender chicken stir-fried with chili, garlic, vegetables and cashew nuts in a spicy sauce.', '/images/kana-kung-po.jpg', TRUE, 18.50, 2),
+('Paistettua riisiä, kanaa ja vihanneksia', 'Fried Rice with Chicken and Vegetables', 'Paistettua riisiä, mehevää kanaa ja tuoreita vihanneksia kevyesti maustettuna.', 'Fried rice with tender chicken and fresh vegetables, lightly seasoned.', '/images/paistettua-riisi-ja-kanaa.webp', TRUE, 17.00, 2),
+('Peking naudanlihaa', 'Peking Beef', 'Mureaa naudanlihaa paistettuna Peking-tyylisessä makean mausteisessa kastikkeessa.', 'Tender beef stir-fried in a sweet and spicy Peking-style sauce.', '/images/peking-naudanlihaa.webp', TRUE, 18.50, 2),
+('Naudanliha Chop Suey', 'Beef Chop Suey', 'Wokattua naudanlihaa ja tuoreita vihanneksia herkullisessa kiinalaisessa kastikkeessa.', 'Stir-fried beef and fresh vegetables in a delicious Chinese-style sauce.', '/images/naudanliha-chop-suey.webp', TRUE, 18.50, 2),
+('Naudanlihaa Satay-kastikkeessa', 'Beef in Satay Sauce', 'Mureaa naudanlihaa tarjoiltuna täyteläisessä ja pehmeässä maapähkinäisessä satay-kastikkeessa.', 'Tender beef served in a rich and creamy peanut satay sauce.', '/images/naudanliha-satay.webp', TRUE, 18.50, 2),
+('Tofua Chilikastikkeessa', 'Tofu in Chili Sauce', 'Paistettua tofua mausteisessa chilikastikkeessa.', 'Fried tofu served in a spicy chili sauce.', '/images/tofu-chilikastikkeessa.webp', TRUE, 17.00, 2),
+('Paistettua tofua wok-vihanneksilla', 'Fried Tofu with Stir-Fried Vegetables', 'Paistettua tofua ja tuoreita wok-vihanneksia kevyesti maustettuna.', 'Fried tofu with fresh stir-fried vegetables, lightly seasoned.', '/images/tofu-and-vegetables-stir-fry.jpg', TRUE, 17.00, 2),
+('Vihanneksia ja cashewpähkinöitä', 'Vegetables with Cashew Nuts', 'Tuoreita wokattuja vihanneksia ja rapeita cashewpähkinöitä kiinalaisessa kastikkeessa.', 'Fresh stir-fried vegetables and crunchy cashew nuts in Chinese-style sauce.', '/images/vihanneksia-ja-pahkinoita.jpg', TRUE, 16.00, 2),
+('Paahdettua porsaanlihaa grillikastikkeessa', 'Roast Pork in Barbecue Sauce', 'Mehevää paahdettua porsaanlihaa tarjoiltuna täyteläisessä ja maukkaassa grillikastikkeessa.', 'Juicy roasted pork served with a rich and flavorful barbecue sauce.', '/images/roast-barbecue-red-pork-sauce.webp', TRUE, 18.50, 2),
+('Friteerattua porsaanlihaa hapanimeläkastikkeessa', 'Deep Fried Sweet and Sour Pork', 'Rapeaksi friteerattua porsaanlihaa makean ja happaman kastikkeen kera.', 'Crispy deep-fried pork served with a sweet and sour sauce.', '/images/porsaanliha-hapanimelakastikkeessa.webp', TRUE, 16.00, 2),
+('Porsaanliha Kung Po', 'Pork Kung Po', 'Mehevää porsaanlihaa wokattuna chilin, valkosipulin, kasvisten ja cashewpähkinöiden kanssa mausteisessa kastikkeessa.', 'Tender pork stir-fried with chili, garlic, vegetables and cashew nuts in a spicy sauce.', '/images/porsas-kung-po.webp', TRUE, 18.50, 2),
 
 /* Jälkiruuat (Category ID 3) */
 ('Friteerattua banaania', 'Deep Fried Banana', 'Kullanruskeaksi friteerattua banaania, joka on pinnalta rapeaa ja sisältä ihanan pehmeää.', 'Golden deep-fried banana, crispy on the outside and deliciously soft on the inside.', TRUE, 5.50, 3),

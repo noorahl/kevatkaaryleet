@@ -4,6 +4,7 @@ import {
   addUser,
   findUserByUsername,
   checkIfUsernameExists,
+  findUserById,
 } from "./auth-model.js";
 import "dotenv/config";
 
@@ -74,18 +75,20 @@ const postUser = async (req, res, next) => {
 
   const hashedPassword = await bcrypt.hashSync(password, 10);
 
-  const userId = await addUser({
+  const userData = await addUser({
     username,
     email,
     password: hashedPassword,
   });
 
-  if (userId.error) {
-    return next(new Error(userId.error));
+  if (userData.error) {
+    return next(new Error(userData.error));
   }
 
+  console.log(userData);
+
   const user = {
-    user_id: userId,
+    user_id: userData.user_id,
     username,
     email,
   };
@@ -132,4 +135,31 @@ const postUserCheck = async (req, res, next) => {
   }
 };
 
-export { postLogin, postLogout, postUser, postUserCheck };
+/**
+ * Gets the current authenticated user.
+ *
+ * @param {import("express").Request} req Express request.
+ * @param {import("express").Response} res Express response.
+ * @param {import("express").NextFunction} next Express next function.
+ */
+const getCurrentUser = async (req, res, next) => {
+  try {
+    console.log("Decoded JWT:", res.locals.user);
+
+    const userId = res.locals.user.user_id;
+
+    const user = await findUserById(userId);
+
+    if (!user) {
+      const error = new Error("User not found");
+      error.status = 404;
+      return next(error);
+    }
+
+    res.json(user);
+  } catch (error) {
+    next(error);
+  }
+};
+
+export { postLogin, postLogout, postUser, postUserCheck, getCurrentUser };

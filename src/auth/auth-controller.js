@@ -144,8 +144,6 @@ const postUserCheck = async (req, res, next) => {
  */
 const getCurrentUser = async (req, res, next) => {
   try {
-    console.log("Decoded JWT:", res.locals.user);
-
     const userId = res.locals.user.user_id;
 
     const user = await findUserById(userId);

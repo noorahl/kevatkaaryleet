@@ -65,13 +65,13 @@ CREATE TABLE Restrictions (
     name_eng VARCHAR(50)
 );
 
-/* ANNOUNCEMENT TABLE*/
+/* ANNOUNCEMENT TABLE */
 
 CREATE TABLE Announcement (
 	announcement_id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
 	title VARCHAR(100) NOT NULL,
 	content VARCHAR(500) NOT NULL,
-	announcement_date Date NOT NULL DEFAULT CURRENT_DATE,
+	announcement_date DATE NOT NULL DEFAULT CURRENT_DATE,
 	restaurant_id INT NOT NULL,
 
 	CONSTRAINT fk_restaurant_announcement
@@ -124,7 +124,7 @@ CREATE TABLE Restaurant_Food (
 	REFERENCES Food(food_id)
 );
 
-/*USER_FAVOURITE_FOOD TABLE*/
+/* USER_FAVOURITE_FOOD TABLE */
 
 CREATE TABLE User_favourite_Food (
 	user_id INT NOT NULL,
@@ -162,7 +162,7 @@ CREATE TABLE `Order` (
 
 	CONSTRAINT fk_Order_status
 	FOREIGN KEY (status_id)
-	REFERENCES Order_status(order_status_id)
+	REFERENCES Order_Status(order_status_id)
 );
 
 /* ORDER HISTORY TABLE */
@@ -214,7 +214,7 @@ CREATE TABLE Food_Restrictions (
     REFERENCES Restrictions(restriction_id)
 );
 
-/* Discounts table */
+/* DISCOUNTS TABLE */
 
 CREATE TABLE Discounts (
 	discount_id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
@@ -292,7 +292,7 @@ INSERT INTO Food (name_fi, name_eng, description_fi, description_eng, is_availab
 /* Jälkiruuat (Category ID 3) */
 ('Friteerattua banaania', 'Deep Fried Banana', 'Kullanruskeaksi friteerattua banaania, joka on pinnalta rapeaa ja sisältä ihanan pehmeää.', 'Golden deep-fried banana, crispy on the outside and deliciously soft on the inside.', TRUE, 5.50, 3),
 ('Paistettua vaniljajäätelöä', 'Fried Vanilla Ice Cream', 'Rapeaksi paneroitua ja nopeasti paistettua vaniljajäätelöä, tarjoiltuna kinuskikastikkeen kera.', 'Crispy breaded and quick-fried vanilla ice cream, served with caramel sauce.', TRUE, 6.50, 3),
-('Mangovanukas', 'Mango Pudding', 'Silkkisen pehmeä ja raikas mangon makuinen vanukas, tarjoiltuna tuoreen mangon kanssa.', 'Silky smooth and refreshing mango-flavored pudding, served with fresh mango.', TRUE, 5.90, 3),-- ==========================================
+('Mangovanukas', 'Mango Pudding', 'Silkkisen pehmeä ja raikas mangon makuinen vanukas, tarjoiltuna tuoreen mangon kanssa.', 'Silky smooth and refreshing mango-flavored pudding, served with fresh mango.', TRUE, 5.90, 3),
 
 /* Juomat (Category ID 4) */
 ('Coca-cola 0,33L', 'Coca-cola 0,33L', NULL, NULL, TRUE, 3.90, 4),
@@ -329,3 +329,43 @@ INSERT INTO Restaurant (info_text_fi, info_text_eng, phone_number, name, address
 ('Tervetuloa nauttimaan aidon kiinalaisen keittiön herkullisista mauista Tampereen sydämessä! Ravintolamme tarjoaa monipuolisen valikoiman perinteisiä kiinalaisia ruokia, joissa yhdistyvät tuoreet raaka-aineet, huolella valmistetut annokset ja ainutlaatuiset maut.', 'Discover the delicious flavors of authentic Chinese cuisine in the heart of Tampere! Our restaurant offers a wide selection of traditional Chinese dishes, prepared with fresh ingredients, care, and passion.', '040 4467644', 'Kevätkääryle', 'Vuolteenkatu 1, 33100 Tampere', 'kevätkääryleTampere@gmail.com', 'ma-su klo 10-20'),
 ('Tervetuloa nauttimaan aidon kiinalaisen keittiön herkullisista mauista Oulun sydämessä! Ravintolamme tarjoaa monipuolisen valikoiman perinteisiä kiinalaisia ruokia, joissa yhdistyvät tuoreet raaka-aineet, huolella valmistetut annokset ja ainutlaatuiset maut.', 'Discover the delicious flavors of authentic Chinese cuisine in the heart of Oulu! Our restaurant offers a wide selection of traditional Chinese dishes, prepared with fresh ingredients, care, and passion.', '040 5793274', 'Kevätkääryle', 'Isokatu 25, 90100 Oulu', 'kevätkääryleOulu@gmail.com', 'ma-su klo 10-20'),
 ('Tervetuloa nauttimaan aidon kiinalaisen keittiön herkullisista mauista Turun sydämessä! Ravintolamme tarjoaa monipuolisen valikoiman perinteisiä kiinalaisia ruokia, joissa yhdistyvät tuoreet raaka-aineet, huolella valmistetut annokset ja ainutlaatuiset maut.', 'Discover the delicious flavors of authentic Chinese cuisine in the heart of Turku! Our restaurant offers a wide selection of traditional Chinese dishes, prepared with fresh ingredients, care, and passion.', '040 8838754', 'Kevätkääryle', 'Yliopistonkatu 20, 20100 Turku', 'kevätkääryleTurku@gmail.com', 'ma-su klo 10-20');
+
+/* Ravintolakohtainen menu */
+DELETE FROM Restaurant_Food;
+
+/* Lisätään kaikki ruoat jokaiseen ravintolaan */
+INSERT INTO Restaurant_Food (restaurant_id, food_id)
+SELECT r.restaurant_id, f.food_id
+FROM Restaurant r
+CROSS JOIN Food f;
+
+/* Poista alkuruokia, pääruokia, jälkiruokia sekä juomia jokaisesta ravintolasta */
+
+/* Espoosta poistettu:
+Kana-maissikeitto, Naudanliha Chop Suey, Porsaanliha Kung Po, Fanta 0,33L, Mansikka pillimehu 0,2L*/
+DELETE FROM Restaurant_Food
+WHERE restaurant_id = 1 AND food_id IN (3, 8, 15, 21, 23);
+
+/* Helsingistä poistettu:
+Kana Kevätkääryleet 4KPL, Kana-maissikeitto, Peking naudanlihaa, Tofua Chilikastikkeessa,
+Paahdettua porsaanlihaa grillikastikkeessa, Paistettua vaniljajäätelöä, Kivennäisvesi 0,33L*/
+DELETE FROM Restaurant_Food
+WHERE restaurant_id = 2 AND food_id IN (2, 3, 7, 10, 13, 17, 22);
+
+/* Tampereelta poistettu:
+Kasvis Kevätkääryleet 4KPL, Kana Kung Po, Naudanlihaa Satay-kastikkeessa,
+Friteerattua porsaanlihaa hapanimeläkastikkeessa, Mangovanukas */
+DELETE FROM Restaurant_Food
+WHERE restaurant_id = 3 AND food_id IN (1, 5, 9, 14, 18);
+
+/* Oulusta poistettu:
+Kasvis Kevätkääryleet 4KPL, Kana Kevätkääryleet 4KPL, Paistettua riisiä kanaa ja vihanneksia,
+Vihanneksia ja cashewpähkinöitä, Friteerattua banaania, Coca-cola ZERO 0,33L, Fanta 0,33L*/
+DELETE FROM Restaurant_Food
+WHERE restaurant_id = 4 AND food_id IN (1, 2, 6, 12, 16, 20, 21);
+
+/* Turusta poistettu:
+Kana-maissikeitto, Kantonin kanaa hapanimeläkastikkeessa, Paistettua tofua wok-vihanneksilla,
+Porsaanliha Kung Po, Coca-cola 0,33L */
+DELETE FROM Restaurant_Food
+WHERE restaurant_id = 5 AND food_id IN (3, 4, 11, 15, 19);

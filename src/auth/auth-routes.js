@@ -4,6 +4,7 @@ import {
   postUser,
   postLogout,
   postUserCheck,
+  getCurrentUser,
 } from "./auth-controller.js";
 import { body } from "express-validator";
 import { authenticateToken } from "../middlewares/authentication.js";
@@ -78,6 +79,20 @@ authRouter
     validationErrors,
     postUser,
   );
+
+/**
+ * @api {get} /auth/me Authenticated user's data.
+ * @apiName GetMe
+ * @apiGroup Auth
+ * @apiDescription Gets the current authenticated user's data using JWT.
+ *
+ * @apiHeader {String} Authorisation Bearer authentication token.
+ *
+ * @apiSuccess {Number} user_id User's ID.
+ * @apiSuccess {String} username User's username.
+ * @apiSuccess {String} email User's email.
+ */
+authRouter.route("/me").get(authenticateToken, getCurrentUser);
 
 /**
  * @api {get} /auth/logout User logout.

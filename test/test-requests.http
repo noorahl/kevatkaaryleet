@@ -3,3 +3,37 @@
 
 ### get all restaurants
 GET {{apiUrl}}/restaurants
+
+### Check if username exists
+POST {{apiUrl}}/auth/usernameExists
+Content-Type: application/json
+
+{
+    "username": "maiju"
+}
+
+### Register user
+POST {{apiUrl}}/auth/register
+Content-Type: application/json
+
+{
+    "username": "maiju",
+    "email": "maiju@gmai.co",
+    "password": "Maiju1//"
+}
+
+### Login user
+POST {{apiUrl}}/auth/login
+Content-Type: application/json
+
+{
+    "username": "maiju",
+    "password": "Maiju1//"
+}
+
+### Logout user
+GET {{apiUrl}}/auth/logout
+
+### Get user by authentication token
+GET {{apiUrl}}/auth/me
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjo5LCJ1c2VybmFtZSI6Im1haWp1IiwiZW1haWwiOiJtYWlqdUBnbWFpLmNvIiwiaWF0IjoxNzk1OTk5Njk1LCJleHAiOjE3OTYwODYwOTV9.hSATFZG1_vq_XBO8bcp9gYTwYuS1dsP8EdMqVw61NoA

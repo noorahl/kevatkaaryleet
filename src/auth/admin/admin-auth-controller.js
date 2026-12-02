@@ -1,32 +1,32 @@
 import jwt from "jsonwebtoken";
 import bcrypt from "bcrypt";
-import { findUserByUsername, findUserById } from "./admin-auth-model.js";
+import { findAdminByUsername, findAdminById } from "./admin-auth-model.js";
 import "dotenv/config";
 
 /**
- * Authenticates user and generates JWT.
+ * Authenticates admin and generates JWT.
  *
  * @async
  *
  * @param {import("express").Request} req Express request containing username and password.
  * @param {import("express").Response} res Express response object.
  * @param {import("express").NextFunction} next Express next middleware function.
- * @returns {Promise<void>} Sends the authenticated user and JWT, or forwards an error.
+ * @returns {Promise<void>} Sends the authenticated admin and JWT, or forwards an error.
  */
 const postLogin = async (req, res, next) => {
-  const user = await findUserByUsername(req.body.username);
+  const adminUser = await findAdminByUsername(req.body.username);
 
-  console.log(user);
+  console.log(adminUser);
 
-  if (!user) {
-    const newError = new Error("No user was found!");
+  if (!adminUser) {
+    const newError = new Error("No admin was found!");
     newError.status = 401;
     return next(newError);
   }
 
   const passwordMatch = await bcrypt.compare(
     req.body.password,
-    user.password_hash,
+    adminUser.password_hash,
   );
 
   if (!passwordMatch) {
@@ -35,18 +35,18 @@ const postLogin = async (req, res, next) => {
     return next(newError);
   }
 
-  const userWithNoPassword = {
-    user_id: user.user_id,
-    username: user.username,
-    email: user.email,
+  const adminWithNoPassword = {
+    admin_id: adminUser.admin_id,
+    username: adminUser.username,
+    restaurant_id: adminUser.restaurant_id,
     role: "admin",
   };
 
-  const token = jwt.sign(userWithNoPassword, process.env.JWT_SECRET, {
+  const token = jwt.sign(adminWithNoPassword, process.env.JWT_SECRET, {
     expiresIn: "24h",
   });
 
-  res.json({ user: userWithNoPassword, token });
+  res.json({ user: adminWithNoPassword, token });
 };
 
 /**
@@ -57,32 +57,32 @@ const postLogin = async (req, res, next) => {
  * @returns {void} sends a logout success message.
  */
 const postLogout = (req, res) => {
-  res.json({ message: "Logout successfull!" });
+  res.json({ message: "Admin logout successful!" });
 };
 
 /**
- * Gets the current authenticated user.
+ * Gets the current authenticated admin.
  *
  * @param {import("express").Request} req Express request.
  * @param {import("express").Response} res Express response.
  * @param {import("express").NextFunction} next Express next function.
  */
-const getCurrentUser = async (req, res, next) => {
+const getCurrentAdmin = async (req, res, next) => {
   try {
-    const userId = res.locals.user.user_id;
+    const adminUserId = res.locals.user.admin_id;
 
-    const user = await findUserById(userId);
+    const admin = await findAdminById(adminUserId);
 
-    if (!user) {
-      const error = new Error("User not found");
+    if (!admin) {
+      const error = new Error("Admin not found");
       error.status = 404;
       return next(error);
     }
 
-    res.json(user);
+    res.json(admin);
   } catch (error) {
     next(error);
   }
 };
 
-export { postLogin, postLogout, postUser, postUserCheck, getCurrentUser };
+export { postLogin, postLogout, getCurrentAdmin };

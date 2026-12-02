@@ -4,6 +4,9 @@
 ### get all restaurants
 GET {{apiUrl}}/restaurants
 
+### get announcements by restaurant id
+GET {{apiUrl}}/restaurants/1
+
 ### Check if username exists
 POST {{apiUrl}}/auth/usernameExists
 Content-Type: application/json

@@ -5,6 +5,9 @@
 GET {{apiUrl}}/restaurants
 
 ### get announcements by restaurant id
+GET {{apiUrl}}/restaurants/announcement/1
+
+### get by restaurant id
 GET {{apiUrl}}/restaurants/1
 
 ### Check if username exists

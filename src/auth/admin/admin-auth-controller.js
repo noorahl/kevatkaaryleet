@@ -39,6 +39,7 @@ const postLogin = async (req, res, next) => {
     admin_id: adminUser.admin_id,
     username: adminUser.username,
     restaurant_id: adminUser.restaurant_id,
+    role: "admin",
   };
 
   const token = jwt.sign(adminWithNoPassword, process.env.JWT_SECRET, {

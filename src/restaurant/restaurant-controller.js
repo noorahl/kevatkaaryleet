@@ -1,4 +1,7 @@
-import { listAllRestaurants } from "./restaurant-model.js";
+import {
+  listAllRestaurants,
+  listAllAnnouncements,
+} from "./restaurant-model.js";
 
 // Hakee ravintoloiden yhteystiedot restaurant-modelista.
 // Palauttaa vastauksen json muodossa
@@ -11,9 +14,22 @@ const getAllRestaurants = async (req, res) => {
   }
 
   res.json({
-    message: "Tässä ravintolat",
+    message: "Ravintolat:",
     data: restaurants,
   });
 };
 
-export { getAllRestaurants };
+const getAnnouncementsById = async (req, res) => {
+  const announcements = await listAllAnnouncements(req.params.id);
+
+  if (!announcements) {
+    return res.status(404).json({ message: "Tiedotteita ei löytynyt" });
+  }
+
+  res.json({
+    message: "Tiedotteet:",
+    data: announcements,
+  });
+};
+
+export { getAllRestaurants, getAnnouncementsById };

@@ -1,42 +1,28 @@
 import express from "express";
 import {
   postLogin,
-  postUser,
   postLogout,
-  postUserCheck,
-  getCurrentUser,
+  getCurrentAdmin,
 } from "./admin-auth-controller.js";
 import { body } from "express-validator";
 import { authenticateToken } from "../../middlewares/authentication.js";
+import { requireAdmin } from "../../middlewares/require-admin.js";
 import { validationErrors } from "../../middlewares/error-handlers.js";
 
 const authRouter = express.Router();
 
 /**
- * @api {post} /auth/usernameExists If the username exists.
- * @apiName PostUsernameExists
- * @apiGroup Auth
- * @apiDescription Checks if the username exists in database.
- *
- * @apiBody {String} username Username to check.
- *
- * @apiSuccess {String} available Whether the username is available.
- */
-authRouter.route("/usernameExists").post(postUserCheck);
-
-/**
- * @api {post} /auth/login User login
+ * @api {post} /admin/auth/login Admin login
  * @apiName PostLogin
  * @apiGroup Auth
- * @apiDescription Authenticates a user using username and password.
+ * @apiDescription Authenticates a admin using username and password.
  *
  * @apiBody {String{3-20}} username Alphanumeric username.
- * @apiBody {String} password User password.
+ * @apiBody {String} password Admin password.
  *
- * @apiSuccess {Object} user Authenticated user details.
- * @apiSuccess {number} user.user_id User's ID.
- * @apiSuccess {String} user.username User's username.
- * @apiSuccess {String} user.email User's email.
+ * @apiSuccess {Object} admin Authenticated admin details.
+ * @apiSuccess {number} admin.admin_id Admin's ID.
+ * @apiSuccess {String} admin.username Admin's username.
  * @apiSuccess {String} token JWT authentication token.
  */
 authRouter
@@ -52,56 +38,29 @@ authRouter
     postLogin,
   );
 
-/**
- * @api {post} /auth/register User registration.
- * @apiName PostRegister
- * @apiGroup Auth
- * @apiDescription Registers a new user using email, username and password.
- *
- * @apiBody {String{3-20}} username Alphanumeric username.
- * @apiBody {String} email User's email.
- * @apiBody {String} password User password.
- *
- * @apiSuccess {String} message Success message.
- * @apiSuccess {Object} User Registered user details.
- * @apiSuccess {String} User.user_id Registered user's ID.
- */
-authRouter
-  .route("/register")
-  .post(
-    body("email").trim().notEmpty().isEmail(),
-    body("username")
-      .trim()
-      .notEmpty()
-      .isLength({ min: 3, max: 20 })
-      .isAlphanumeric(),
-    body("password").notEmpty().isLength({ min: 8 }),
-    validationErrors,
-    postUser,
-  );
+authRouter.use(authenticateToken, requireAdmin);
 
 /**
- * @api {get} /auth/me Authenticated user's data.
+ * @api {get} /admin/auth/me Authenticated admin's data.
  * @apiName GetMe
  * @apiGroup Auth
- * @apiDescription Gets the current authenticated user's data using JWT.
+ * @apiDescription Gets the current authenticated admin's data using JWT.
  *
  * @apiHeader {String} Authorisation Bearer authentication token.
  *
- * @apiSuccess {Number} user_id User's ID.
- * @apiSuccess {String} username User's username.
- * @apiSuccess {String} email User's email.
+ * @apiSuccess {Number} admin_id Admin's ID.
+ * @apiSuccess {String} username Admin's username.
  */
-authRouter.route("/me").get(authenticateToken, getCurrentUser);
+authRouter.route("/me").get(getCurrentAdmin);
 
 /**
- * @api {get} /auth/logout User logout.
+ * @api {get} /admin/auth/logout Admin logout.
  * @apiName GetLogout
  * @apiGroup Auth
- * @apiDescription Logs out the authenticated user.
+ * @apiDescription Logs out the authenticated admin.
  *
  * @apiSuccess {String} message Logout confirmation message.
  */
-authRouter.route("/logout").get(authenticateToken, postLogout);
+authRouter.route("/logout").get(postLogout);
 
 export default authRouter;

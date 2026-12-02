@@ -43,3 +43,20 @@ GET {{apiUrl}}/auth/logout
 ### Get user by authentication token
 GET {{apiUrl}}/auth/me
 Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjo5LCJ1c2VybmFtZSI6Im1haWp1IiwiZW1haWwiOiJtYWlqdUBnbWFpLmNvIiwiaWF0IjoxNzk1OTk5Njk1LCJleHAiOjE3OTYwODYwOTV9.hSATFZG1_vq_XBO8bcp9gYTwYuS1dsP8EdMqVw61NoA
+
+### Admin login
+POST {{apiUrl}}/admin/auth/login
+Content-Type: application/json
+
+{
+    "username": "admin1",
+    "password": "Admin1//"
+}
+
+### Admin logout
+GET {{apiUrl}}/admin/auth/logout
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZG1pbl9pZCI6MSwidXNlcm5hbWUiOiJhZG1pbjEiLCJyZXN0YXVyYW50X2lkIjoxLCJpYXQiOjE3OTYxNzI5NjgsImV4cCI6MTc5NjI1OTM2OH0.PaSpvmqV2uzkfG_b4CgL1r9CZn9kJBw9i6VJI31i4S0
+
+### Get admin by authentication token
+GET {{apiUrl}}/admin/auth/me
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZG1pbl9pZCI6MSwidXNlcm5hbWUiOiJhZG1pbjEiLCJyZXN0YXVyYW50X2lkIjoxLCJpYXQiOjE3OTYxNzI5NjgsImV4cCI6MTc5NjI1OTM2OH0.PaSpvmqV2uzkfG_b4CgL1r9CZn9kJBw9i6VJI31i4S0

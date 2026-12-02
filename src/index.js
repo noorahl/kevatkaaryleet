@@ -1,6 +1,7 @@
 import express from "express";
 import restaurantRouter from "./restaurant/restaurant-routes.js";
 import authRouter from "./auth/user/user-auth-routes.js";
+import authAdminRouter from "./auth/admin/admin-auth-routes.js";
 import menuRouter from "./menu/menu-routes.js";
 //import userRouter from "./routes/user-router.js";
 //import authRouter from "./routes/auth-router.js";
@@ -9,7 +10,10 @@ const router = express.Router();
 
 // bind base url for all restaurant routes to restaurantRouter
 router.use("/restaurants", restaurantRouter);
+
 router.use("/auth", authRouter);
+
+router.use("/admin/auth", authAdminRouter);
 
 router.use("/menu", menuRouter);
 

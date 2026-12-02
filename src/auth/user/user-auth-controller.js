@@ -19,38 +19,42 @@ import "dotenv/config";
  * @returns {Promise<void>} Sends the authenticated user and JWT, or forwards an error.
  */
 const postLogin = async (req, res, next) => {
-  const user = await findUserByUsername(req.body.username);
+  try {
+    const user = await findUserByUsername(req.body.username);
 
-  console.log(user);
+    console.log(user);
 
-  if (!user) {
-    const newError = new Error("No user was found!");
-    newError.status = 401;
-    return next(newError);
+    if (!user) {
+      const newError = new Error("No user was found!");
+      newError.status = 401;
+      return next(newError);
+    }
+
+    const passwordMatch = await bcrypt.compare(
+      req.body.password,
+      user.password_hash,
+    );
+
+    if (!passwordMatch) {
+      const newError = new Error("Password doesn't match");
+      newError.status = 401;
+      return next(newError);
+    }
+
+    const userWithNoPassword = {
+      user_id: user.user_id,
+      username: user.username,
+      email: user.email,
+    };
+
+    const token = jwt.sign(userWithNoPassword, process.env.JWT_SECRET, {
+      expiresIn: "24h",
+    });
+
+    res.json({ user: userWithNoPassword, token });
+  } catch (error) {
+    next(error);
   }
-
-  const passwordMatch = await bcrypt.compare(
-    req.body.password,
-    user.password_hash,
-  );
-
-  if (!passwordMatch) {
-    const newError = new Error("Password doesn't match");
-    newError.status = 401;
-    return next(newError);
-  }
-
-  const userWithNoPassword = {
-    user_id: user.user_id,
-    username: user.username,
-    email: user.email,
-  };
-
-  const token = jwt.sign(userWithNoPassword, process.env.JWT_SECRET, {
-    expiresIn: "24h",
-  });
-
-  res.json({ user: userWithNoPassword, token });
 };
 
 /**
@@ -75,31 +79,35 @@ const postUser = async (req, res, next) => {
 
   const hashedPassword = await bcrypt.hashSync(password, 10);
 
-  const userData = await addUser({
-    username,
-    email,
-    password: hashedPassword,
-  });
+  try {
+    const userData = await addUser({
+      username,
+      email,
+      password: hashedPassword,
+    });
 
-  if (userData.error) {
-    return next(new Error(userData.error));
+    if (userData.error) {
+      return next(new Error(userData.error));
+    }
+
+    console.log(userData);
+
+    const user = {
+      user_id: userData.user_id,
+      username,
+      email,
+    };
+
+    const token = jwt.sign(user, process.env.JWT_SECRET, {
+      expiresIn: "24h",
+    });
+
+    res
+      .status(201)
+      .json({ message: "User added successfully", User: user, token });
+  } catch (error) {
+    next(error);
   }
-
-  console.log(userData);
-
-  const user = {
-    user_id: userData.user_id,
-    username,
-    email,
-  };
-
-  const token = jwt.sign(user, process.env.JWT_SECRET, {
-    expiresIn: "24h",
-  });
-
-  res
-    .status(201)
-    .json({ message: "User added successfully", User: user, token });
 };
 
 /**

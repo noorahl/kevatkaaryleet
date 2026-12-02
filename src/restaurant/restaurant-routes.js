@@ -3,6 +3,7 @@ import {
   getAllRestaurants,
   getAnnouncementsById,
   getRestaurantById,
+  addNewAnnouncement,
 } from "./restaurant-controller.js";
 
 import { body, param } from "express-validator";
@@ -28,7 +29,7 @@ restaurantRouter.route("/").get(getAllRestaurants);
  *
  * @apiParam {Number} id Restaurant's ID.
  *
- * @apiSuccess {object} restaurants info.
+ * @apiSuccess {object} restaurant Restaurant information.
  */
 
 restaurantRouter.route("/:id").get(param("id").isNumeric(), getRestaurantById);
@@ -44,8 +45,27 @@ restaurantRouter.route("/:id").get(param("id").isNumeric(), getRestaurantById);
  * @apiSuccess {Object[]} announcements List of announcements for the restaurant.
  */
 
+/**
+ * @api {post} /announcement/:id Create announcement
+ * @apiName AddAnnouncement
+ * @apiGroup Restaurants
+ *
+ * @apiParam {Number} id Restaurant ID.
+ *
+ * @apiBody {String} title Announcement title.
+ * @apiBody {String} content Announcement content.
+ *
+ * @apiSuccess {Number} announcementId Created announcement ID.
+ */
+
 restaurantRouter
   .route("/announcement/:id")
-  .get(param("id").isNumeric(), getAnnouncementsById);
+  .get(param("id").isNumeric(), getAnnouncementsById)
+  .post(
+    param("id").isNumeric(),
+    body("title").notEmpty(),
+    body("content").notEmpty(),
+    addNewAnnouncement,
+  );
 
 export default restaurantRouter;

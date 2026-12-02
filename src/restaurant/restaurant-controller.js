@@ -1,35 +1,91 @@
 import {
   listAllRestaurants,
   listAllAnnouncements,
+  getRestaurant,
 } from "./restaurant-model.js";
 
-// Hakee ravintoloiden yhteystiedot restaurant-modelista.
-// Palauttaa vastauksen json muodossa
+/**
+ * Get all restaurants.
+ *
+ * @param {import("express").Request} req Express request.
+ * @param {import("express").Response} res Express response.
+ * @param {import("express").NextFunction} next Express next function.
+ * @returns {Promise<void>}
+ */
 
-const getAllRestaurants = async (req, res) => {
-  const restaurants = await listAllRestaurants();
+const getAllRestaurants = async (req, res, next) => {
+  try {
+    const restaurants = await listAllRestaurants();
 
-  if (!restaurants) {
-    return res.status(404).json({ message: "Ravintoloita ei löytynyt" });
+    if (!restaurants) {
+      const error = new Error("Ravintoloita ei löytynyt");
+      error.status = 404;
+      return next(error);
+    }
+
+    res.json({
+      message: "Ravintolat:",
+      data: restaurants,
+    });
+  } catch (error) {
+    next(error);
   }
-
-  res.json({
-    message: "Ravintolat:",
-    data: restaurants,
-  });
 };
 
-const getAnnouncementsById = async (req, res) => {
-  const announcements = await listAllAnnouncements(req.params.id);
+/**
+ * Get announcements by restaurant ID.
+ *
+ * @param {import("express").Request} req Express request containing restaurant ID.
+ * @param {import("express").Response} res Express response.
+ * @param {import("express").NextFunction} next Express next function.
+ * @returns {Promise<void>}
+ */
 
-  if (!announcements) {
-    return res.status(404).json({ message: "Tiedotteita ei löytynyt" });
+const getAnnouncementsById = async (req, res, next) => {
+  try {
+    const announcements = await listAllAnnouncements(req.params.id);
+
+    if (!announcements) {
+      const error = new Error("Tiedotteita ei löytynyt");
+      error.status = 404;
+      return next(error);
+    }
+
+    res.json({
+      message: "Tiedotteet:",
+      data: announcements,
+    });
+  } catch (error) {
+    next(error);
   }
-
-  res.json({
-    message: "Tiedotteet:",
-    data: announcements,
-  });
 };
 
-export { getAllRestaurants, getAnnouncementsById };
+/**
+ * Get a single restaurant by ID.
+ *
+ * @param {import("express").Request} req Express request restaurant ID.
+ * @param {import("express").Response} res Express response.
+ * @param {import("express").NextFunction} next Express next function.
+ * @returns {Promise<void>}
+ */
+
+const getRestaurantById = async (req, res, next) => {
+  try {
+    const restaurant = await getRestaurant(req.params.id);
+
+    if (!restaurant) {
+      const error = new Error("Ravintolaa ei löytynyt");
+      error.status = 404;
+      return next(error);
+    }
+
+    res.json({
+      message: "Ravintola:",
+      data: restaurant,
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
+export { getAllRestaurants, getAnnouncementsById, getRestaurantById };

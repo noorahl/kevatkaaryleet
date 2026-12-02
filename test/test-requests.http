@@ -7,6 +7,15 @@ GET {{apiUrl}}/restaurants
 ### get announcements by restaurant id
 GET {{apiUrl}}/restaurants/announcement/1
 
+### post new announcement
+POST {{apiUrl}}/restaurants/announcement/1
+Content-Type: application/json
+
+{
+    "title": "Black friday!",
+    "content": "Tänään kaikki ruuat -20%"
+  }
+
 ### get by restaurant id
 GET {{apiUrl}}/restaurants/1
 

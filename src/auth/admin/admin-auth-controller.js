@@ -1,11 +1,6 @@
 import jwt from "jsonwebtoken";
 import bcrypt from "bcrypt";
-import {
-  addUser,
-  findUserByUsername,
-  checkIfUsernameExists,
-  findUserById,
-} from "./admin-auth-model.js";
+import { findUserByUsername, findUserById } from "./admin-auth-model.js";
 import "dotenv/config";
 
 /**
@@ -55,55 +50,6 @@ const postLogin = async (req, res, next) => {
 };
 
 /**
- * Registers new admin, saves their data to the database and generates a JWT.
- * Admin's password is hashed before storing.
- *
- * @async
- *
- * @param {import("express").Request} req Express request containing username, email and password.
- * @param {import("express").Response} res Express response object.
- * @param {import("express").NextFunction} next Express next middleware function.
- * @returns {Promise<void>} Sends a success response containing the user and JWT, or forwards an error.
- */
-const postUser = async (req, res, next) => {
-  if (!req.body) {
-    const error = new Error("No user data!");
-    error.status = 400;
-    return next(error);
-  }
-
-  const { username, email, password } = req.body;
-
-  const hashedPassword = await bcrypt.hashSync(password, 10);
-
-  const userData = await addUser({
-    username,
-    email,
-    password: hashedPassword,
-  });
-
-  if (userData.error) {
-    return next(new Error(userData.error));
-  }
-
-  console.log(userData);
-
-  const user = {
-    user_id: userData.user_id,
-    username,
-    email,
-  };
-
-  const token = jwt.sign(user, process.env.JWT_SECRET, {
-    expiresIn: "24h",
-  });
-
-  res
-    .status(201)
-    .json({ message: "Admin added successfully", User: user, token });
-};
-
-/**
  * Logs out the admin.
  *
  * @param {import("express").Request} req Express request object.
@@ -112,28 +58,6 @@ const postUser = async (req, res, next) => {
  */
 const postLogout = (req, res) => {
   res.json({ message: "Logout successfull!" });
-};
-
-/**
- * Checks whether the username already exists.
- *
- * @async
- *
- * @param {import("express").Request} req Express request containing username.
- * @param {import("express").Response} res Express response object.
- * @param {import("express").NextFunction} next Express next middleware function.
- * @returns {Promise<void>} Sends username availability or forwards an error.
- */
-const postUserCheck = async (req, res, next) => {
-  try {
-    const { username } = req.body;
-
-    const exists = await checkIfUsernameExists(username);
-
-    res.json({ available: !exists });
-  } catch (error) {
-    next(error);
-  }
 };
 
 /**

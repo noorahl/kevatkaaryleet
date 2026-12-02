@@ -14,39 +14,43 @@ import "dotenv/config";
  * @returns {Promise<void>} Sends the authenticated admin and JWT, or forwards an error.
  */
 const postLogin = async (req, res, next) => {
-  const adminUser = await findAdminByUsername(req.body.username);
+  try {
+    const adminUser = await findAdminByUsername(req.body.username);
 
-  console.log(adminUser);
+    console.log(adminUser);
 
-  if (!adminUser) {
-    const newError = new Error("No admin was found!");
-    newError.status = 401;
-    return next(newError);
+    if (!adminUser) {
+      const newError = new Error("No admin was found!");
+      newError.status = 401;
+      return next(newError);
+    }
+
+    const passwordMatch = await bcrypt.compare(
+      req.body.password,
+      adminUser.password_hash,
+    );
+
+    if (!passwordMatch) {
+      const newError = new Error("Password doesn't match");
+      newError.status = 401;
+      return next(newError);
+    }
+
+    const adminWithNoPassword = {
+      admin_id: adminUser.admin_id,
+      username: adminUser.username,
+      restaurant_id: adminUser.restaurant_id,
+      role: "admin",
+    };
+
+    const token = jwt.sign(adminWithNoPassword, process.env.JWT_SECRET, {
+      expiresIn: "24h",
+    });
+
+    res.json({ user: adminWithNoPassword, token });
+  } catch (error) {
+    next(error);
   }
-
-  const passwordMatch = await bcrypt.compare(
-    req.body.password,
-    adminUser.password_hash,
-  );
-
-  if (!passwordMatch) {
-    const newError = new Error("Password doesn't match");
-    newError.status = 401;
-    return next(newError);
-  }
-
-  const adminWithNoPassword = {
-    admin_id: adminUser.admin_id,
-    username: adminUser.username,
-    restaurant_id: adminUser.restaurant_id,
-    role: "admin",
-  };
-
-  const token = jwt.sign(adminWithNoPassword, process.env.JWT_SECRET, {
-    expiresIn: "24h",
-  });
-
-  res.json({ user: adminWithNoPassword, token });
 };
 
 /**

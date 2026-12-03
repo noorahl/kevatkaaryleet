@@ -1,4 +1,8 @@
-import { listAllRestaurants, getRestaurant } from "./restaurant-model.js";
+import {
+  listAllRestaurants,
+  getRestaurant,
+  updateRestaurant,
+} from "./restaurant-model.js";
 
 /**
  * Get all restaurants.
@@ -56,4 +60,31 @@ const getRestaurantById = async (req, res, next) => {
   }
 };
 
-export { getAllRestaurants, getRestaurantById };
+/**
+ * Update restaurant by ID.
+ *
+ * @param {import("express").Request} req Express request containing
+ * restaurant ID and updated restaurant data.
+ * @param {import("express").Response} res Express response.
+ * @param {import("express").NextFunction} next Express next function.
+ * @returns {Promise<void>}
+ */
+
+const updateRestaurantById = async (req, res, next) => {
+  try {
+    const result = await updateRestaurant(req.params.id, req.body);
+
+    if (result) {
+      res.json({ message: "Ravintolan tiedot päivitetty" });
+    } else {
+      res.status(404).json({
+        error: 404,
+        message: "Ravintolaa ei löytynyt",
+      });
+    }
+  } catch (error) {
+    next(error);
+  }
+};
+
+export { getAllRestaurants, getRestaurantById, updateRestaurantById };

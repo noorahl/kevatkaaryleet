@@ -29,4 +29,26 @@ const getRestaurant = async (id) => {
   return rows[0];
 };
 
-export { listAllRestaurants, getRestaurant };
+/**
+ * Updates a restaurant by ID.
+ *
+ * @param {number} id Restaurant's ID.
+ * @param {Object} restaurant Object containing restaurant fields to update.
+ * @returns {Promise<boolean>} True if the restaurant was updated,
+ * false if no restaurant was found with the given ID.
+ */
+
+const updateRestaurant = async (id, restaurant) => {
+  const sql = promisePool.format(
+    "UPDATE Restaurant SET ? WHERE restaurant_id = ?",
+    [restaurant, id],
+  );
+
+  const rows = await promisePool.execute(sql);
+
+  if (rows[0].affectedRows === 0) {
+    return false;
+  }
+  return true;
+};
+export { listAllRestaurants, getRestaurant, updateRestaurant };

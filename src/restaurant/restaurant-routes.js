@@ -2,6 +2,7 @@ import express from "express";
 import {
   getAllRestaurants,
   getRestaurantById,
+  updateRestaurantById,
 } from "./restaurant-controller.js";
 
 import { body, param } from "express-validator";
@@ -30,6 +31,27 @@ restaurantRouter.route("/").get(getAllRestaurants);
  * @apiSuccess {object} restaurant Restaurant information.
  */
 
-restaurantRouter.route("/:id").get(param("id").isNumeric(), getRestaurantById);
+/**
+ * @api {put} /:id Update restaurant by ID
+ * @apiName UpdateRestaurantById
+ * @apiGroup Restaurants
+ * @apiDescription Updates information for a specific restaurant.
+ *
+ * @apiParam {Number} id Restaurant's ID.
+ * @apiBody {String} [name] Restaurant name.
+ * @apiBody {String} [address] Restaurant address.
+ * @apiBody {String} [phone_number] Restaurant phone number.
+ * @apiBody {String} [email] Restaurant email address.
+ * @apiBody {String} [String} [opening_hours] Restaurant opening hours.
+ * @apiBody {String} [info_text_fi] Restaurant description in Finnish.
+ * @apiBody {String} [info_text_eng] Restaurant description in English.
+ *
+ * @apiSuccess {String} message Restaurant information updated successfully.
+ */
+
+restaurantRouter
+  .route("/:id")
+  .get(param("id").isNumeric(), getRestaurantById)
+  .put(param("id").isNumeric(), updateRestaurantById);
 
 export default restaurantRouter;

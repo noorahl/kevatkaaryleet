@@ -1,14 +1,23 @@
 # api http test requests for VSCode
 @apiUrl = http://127.0.0.1:3000/api/v1
 
+
+//Restaurant test
+
 ### get all restaurants
 GET {{apiUrl}}/restaurants
 
+### get by restaurant id
+GET {{apiUrl}}/restaurants/1
+
+
+//Announcement test
+
 ### get announcements by restaurant id
-GET {{apiUrl}}/restaurants/announcement/1
+GET {{apiUrl}}/announcement/1
 
 ### post new announcement
-POST {{apiUrl}}/restaurants/announcement/1
+POST {{apiUrl}}/announcement/1
 Content-Type: application/json
 
 {
@@ -16,8 +25,11 @@ Content-Type: application/json
     "content": "Tänään kaikki ruuat -20%"
   }
 
-### get by restaurant id
-GET {{apiUrl}}/restaurants/1
+### delete announcement by announcement id
+DELETE  {{apiUrl}}/announcement/4
+
+
+//user test
 
 ### Check if username exists
 POST {{apiUrl}}/auth/usernameExists

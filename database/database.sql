@@ -353,7 +353,7 @@ INSERT INTO Restaurant (info_text_fi, info_text_eng, phone_number, name, address
   'ma-pe klo 10-20 la-su klo 12-22'
 ),
 (
-  'Astu sisään lämpimään keitaaseen keskellä Oulun vilinää! Ravintolamme tunnetaan kodikkaasta ja perheystävällisestä ilmapiiristä, jossa lapsille on tarjolla omat annosvaihtoehdot ja puuhakirjoja. Käsintehdyt puuveistokset, pehmeä valaistus ja avokeittiöstä kantautuva tuoreiden mausteiden tuoksu takaavat viihtyisän hetken.',
+  'Astu sisään lämpimään keitaaseen keskellä Oulun vilinää! Ravintolamme tunnetaan kodikkaasta ja perheystävällisestä ilmapiiristä, jossa lapsille on tarjolla omat annosvaihtoehdot ja puuhakirjoja. Käsintehdyt puuveistokset, pehmeä valaistus ja avokeittiöstä kantautuva tuoreiden mausteiden tuoksu takaavat viihtyisän ruokailuhetken.',
   'Step into a warm oasis in the middle of Oulu! Our restaurant is known for its cozy, family-friendly atmosphere, offering special menu options and activity books for kids. Handcrafted wood carvings, soft lighting, and the aroma of fresh spices wafting from our open kitchen guarantee a welcoming visit.',
   '040 5793274',
   'Kevätkääryle Oulu',

@@ -33,6 +33,16 @@ const announcementRouter = express.Router();
  * @apiSuccess {Number} announcementId Created announcement ID.
  */
 
+/**
+ * @api {delete} /announcement/:id Delete announcement
+ * @apiName DeleteAnnouncement
+ * @apiGroup Announcement
+ * @apiDescription Deletes an announcement by its ID.
+ *
+ * @apiParam {Number} id Announcement ID.
+ * @apiSuccess {String} message Announcement deleted successfully.
+ */
+
 announcementRouter
   .route("/:id")
   .get(param("id").isNumeric(), getAnnouncementsById)

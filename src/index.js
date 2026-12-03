@@ -3,6 +3,7 @@ import restaurantRouter from "./restaurant/restaurant-routes.js";
 import authRouter from "./auth/user/user-auth-routes.js";
 import authAdminRouter from "./auth/admin/admin-auth-routes.js";
 import menuRouter from "./menu/menu-routes.js";
+import announcementRouter from "./announcement/announcement-routes.js";
 //import userRouter from "./routes/user-router.js";
 //import authRouter from "./routes/auth-router.js";
 
@@ -16,6 +17,8 @@ router.use("/auth", authRouter);
 router.use("/admin/auth", authAdminRouter);
 
 router.use("/menu", menuRouter);
+
+router.use("/announcement", announcementRouter);
 
 // TODO: use userRouter for all /users endpoints
 //router.use("/users", userRouter);

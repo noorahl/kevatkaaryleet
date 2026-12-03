@@ -12,24 +12,6 @@ const listAllRestaurants = async () => {
 };
 
 /**
- * Gets a single restaurant's announcement by ID.
- *
- * @param {number} id Restaurant's ID.
- * @returns {Promise<Object|boolean>} Announcement object or false if none are found.
- */
-
-const listAllAnnouncements = async (id) => {
-  const [rows] = await promisePool.execute(
-    "SELECT * FROM Announcement WHERE restaurant_id = ?",
-    [id],
-  );
-  if (rows.length === 0) {
-    return false;
-  }
-  return rows[0];
-};
-
-/**
  * Gets a single restaurant by ID.
  *
  * @param {number} id Restaurant's ID.
@@ -47,4 +29,4 @@ const getRestaurant = async (id) => {
   return rows[0];
 };
 
-export { listAllRestaurants, listAllAnnouncements, getRestaurant };
+export { listAllRestaurants, getRestaurant };

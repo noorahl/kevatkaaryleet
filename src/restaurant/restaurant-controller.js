@@ -1,8 +1,4 @@
-import {
-  listAllRestaurants,
-  listAllAnnouncements,
-  getRestaurant,
-} from "./restaurant-model.js";
+import { listAllRestaurants, getRestaurant } from "./restaurant-model.js";
 
 /**
  * Get all restaurants.
@@ -17,7 +13,7 @@ const getAllRestaurants = async (req, res, next) => {
   try {
     const restaurants = await listAllRestaurants();
 
-    if (!restaurants) {
+    if (restaurants.length === 0) {
       const error = new Error("Ravintoloita ei löytynyt");
       error.status = 404;
       return next(error);
@@ -33,37 +29,9 @@ const getAllRestaurants = async (req, res, next) => {
 };
 
 /**
- * Get announcements by restaurant ID.
- *
- * @param {import("express").Request} req Express request containing restaurant ID.
- * @param {import("express").Response} res Express response.
- * @param {import("express").NextFunction} next Express next function.
- * @returns {Promise<void>}
- */
-
-const getAnnouncementsById = async (req, res, next) => {
-  try {
-    const announcements = await listAllAnnouncements(req.params.id);
-
-    if (!announcements) {
-      const error = new Error("Tiedotteita ei löytynyt");
-      error.status = 404;
-      return next(error);
-    }
-
-    res.json({
-      message: "Tiedotteet:",
-      data: announcements,
-    });
-  } catch (error) {
-    next(error);
-  }
-};
-
-/**
  * Get a single restaurant by ID.
  *
- * @param {import("express").Request} req Express request restaurant ID.
+ * @param {import("express").Request} req Express request containing restaurant ID.
  * @param {import("express").Response} res Express response.
  * @param {import("express").NextFunction} next Express next function.
  * @returns {Promise<void>}
@@ -88,4 +56,4 @@ const getRestaurantById = async (req, res, next) => {
   }
 };
 
-export { getAllRestaurants, getAnnouncementsById, getRestaurantById };
+export { getAllRestaurants, getRestaurantById };

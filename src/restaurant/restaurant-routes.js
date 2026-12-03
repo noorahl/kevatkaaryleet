@@ -1,7 +1,6 @@
 import express from "express";
 import {
   getAllRestaurants,
-  getAnnouncementsById,
   getRestaurantById,
 } from "./restaurant-controller.js";
 
@@ -28,24 +27,9 @@ restaurantRouter.route("/").get(getAllRestaurants);
  *
  * @apiParam {Number} id Restaurant's ID.
  *
- * @apiSuccess {object} restaurants info.
+ * @apiSuccess {object} restaurant Restaurant information.
  */
 
 restaurantRouter.route("/:id").get(param("id").isNumeric(), getRestaurantById);
-
-/**
- * @api {get} /announcement/:id Request announcements by restaurant ID
- * @apiName GetAnnouncementsById
- * @apiGroup Restaurants
- * @apiDescription Retrieves all announcements associated with restaurant ID.
- *
- * @apiParam {Number} id Restaurant's ID.
- *
- * @apiSuccess {Object[]} announcements List of announcements for the restaurant.
- */
-
-restaurantRouter
-  .route("/announcement/:id")
-  .get(param("id").isNumeric(), getAnnouncementsById);
 
 export default restaurantRouter;

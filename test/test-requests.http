@@ -1,14 +1,35 @@
 # api http test requests for VSCode
 @apiUrl = http://127.0.0.1:3000/api/v1
 
+
+//Restaurant test
+
 ### get all restaurants
 GET {{apiUrl}}/restaurants
 
-### get announcements by restaurant id
-GET {{apiUrl}}/restaurants/announcement/1
-
 ### get by restaurant id
 GET {{apiUrl}}/restaurants/1
+
+
+//Announcement test
+
+### get announcements by restaurant id
+GET {{apiUrl}}/announcement/1
+
+### post new announcement
+POST {{apiUrl}}/announcement/1
+Content-Type: application/json
+
+{
+    "title": "Black friday!",
+    "content": "Tänään kaikki ruuat -20%"
+  }
+
+### delete announcement by announcement id
+DELETE  {{apiUrl}}/announcement/4
+
+
+//user test
 
 ### Check if username exists
 POST {{apiUrl}}/auth/usernameExists

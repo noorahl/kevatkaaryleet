@@ -2,6 +2,7 @@ import express from "express";
 import restaurantRouter from "./restaurant/restaurant-routes.js";
 import authRouter from "./auth/user/user-auth-routes.js";
 import menuRouter from "./menu/menu-routes.js";
+import announcementRouter from "./announcement/announcement-routes.js";
 //import userRouter from "./routes/user-router.js";
 //import authRouter from "./routes/auth-router.js";
 
@@ -12,6 +13,8 @@ router.use("/restaurants", restaurantRouter);
 router.use("/auth", authRouter);
 
 router.use("/menu", menuRouter);
+
+router.use("/announcement", announcementRouter);
 
 // TODO: use userRouter for all /users endpoints
 //router.use("/users", userRouter);

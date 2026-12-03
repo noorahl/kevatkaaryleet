@@ -45,6 +45,7 @@ const postLogin = async (req, res, next) => {
       user_id: user.user_id,
       username: user.username,
       email: user.email,
+      role: "user",
     };
 
     const token = jwt.sign(userWithNoPassword, process.env.JWT_SECRET, {
@@ -96,6 +97,7 @@ const postUser = async (req, res, next) => {
       user_id: userData.user_id,
       username,
       email,
+      role: "user",
     };
 
     const token = jwt.sign(user, process.env.JWT_SECRET, {

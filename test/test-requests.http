@@ -10,6 +10,15 @@ GET {{apiUrl}}/restaurants
 ### get by restaurant id
 GET {{apiUrl}}/restaurants/1
 
+### edit existing restaurant
+PUT {{apiUrl}}/restaurants/1
+Content-Type: application/json
+
+{
+  "name": "Uusi ravintola",
+  "phone_number": "0401234567"
+}
+
 
 //Announcement test
 

@@ -252,6 +252,7 @@ CREATE TABLE Food_Discounts (
 );
 
 /* INSERT DATA */
+
 INSERT INTO Order_Status (status_fi, status_eng) VALUES
 ('Odottaa käsittelyä', 'Pending'),
 ('Käsittelyssä', 'Processing'),
@@ -410,3 +411,10 @@ Kana-maissikeitto, Kantonin kanaa hapanimeläkastikkeessa, Paistettua tofua wok-
 Porsaanliha Kung Po, Coca-cola 0,33L */
 DELETE FROM Restaurant_Food
 WHERE restaurant_id = 5 AND food_id IN (3, 4, 11, 15, 19);
+
+INSERT INTO Admin (password_hash, username, restaurant_id) VALUES
+('$2b$12$lBLLiyFQGwgvQ6G8BYnG.eHXgIwQyz1UgCSS0U8VaCvF.fzd.rkSq', 'admin1', 1),
+('$2b$12$Nyp90Un5DVboys4RmRGYbumwWKsDUIlXHVUFmzoLuUvramCGoyA9C', 'admin2', 2),
+('$2b$12$CRLN7eXwdXdS88He1YRIhuI9E3pskvrIPhbhin7J3DiMwK4PUUzdm', 'admin3', 3),
+('$2b$12$YhJsX5Wgzeq9bo5ZVY1nCuC4g52295qjnThIx0YtiFnDeX9D50Uq6', 'admin4', 4),
+('$2b$12$xV9.9/I/sny83lYgAGOAQeSYgqMiuXJ.RxE3xmM.zfOiW0ufuVIUG', 'admin5', 5);

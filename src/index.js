@@ -4,9 +4,7 @@ import authRouter from "./auth/user/user-auth-routes.js";
 import authAdminRouter from "./auth/admin/admin-auth-routes.js";
 import menuRouter from "./menu/menu-routes.js";
 import announcementRouter from "./announcement/announcement-routes.js";
-import userRouter from "./user/user.routes.js";
-//import userRouter from "./routes/user-router.js";
-//import authRouter from "./routes/auth-router.js";
+import userRouter from "./user/user-routes.js";
 
 const router = express.Router();
 

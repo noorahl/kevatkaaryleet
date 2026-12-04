@@ -68,9 +68,9 @@ const addNewAnnouncement = async (req, res, next) => {
 
 const deleteAnnouncement = async (req, res, next) => {
   try {
-    const restaurant = await removeAnnouncement(req.params.id);
+    const announcement = await removeAnnouncement(req.params.id);
 
-    if (!restaurant) {
+    if (!announcement) {
       const error = new Error("Tiedotetta ei löytynyt");
       error.status = 404;
       return next(error);

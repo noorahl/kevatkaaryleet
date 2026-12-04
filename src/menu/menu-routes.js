@@ -1,10 +1,10 @@
 import express from "express";
 import {
   getMenuByRestaurant,
+  postLikeFood,
   removeFoodFromRestaurantById,
   updateFoodById,
 } from "./menu-controller.js";
-
 import { body, param } from "express-validator";
 
 const menuRouter = express.Router();
@@ -34,6 +34,18 @@ const menuRouter = express.Router();
  * @apiError (500) MenuFetchFailed An error occurred while fetching the menu.
  */
 menuRouter.get("/:restaurantId", getMenuByRestaurant);
+
+/**
+ * @api {post} /api/v1/menu/like/:foodId Like a food item
+ * @apiName PostLikeFood
+ * @apiGroup Menu
+ * @apiVersion 1.0.0
+ * @apiDescription Adds a food item to a user's list of favorite foods.
+ *
+ * @apiParam {Number} foodId Food ID; must be a positive integer.
+ * @apiBody {Number} userId User ID; must be a positive integer.
+ */
+menuRouter.post("/like/:foodId", postLikeFood);
 
 /**
  * @api {delete} /api/v1/menu/:restaurantId/food/:foodId Remove food from restaurant

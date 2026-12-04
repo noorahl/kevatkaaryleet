@@ -50,6 +50,19 @@ const listFoodsByRestaurant = async (restaurantId, restrictionCode = null) => {
   const [rows] = await promisePool.query(sql, params);
   return rows;
 };
+/**
+ * Add a food item to a user's list of favorite foods.
+ *
+ * @param {number} foodId The ID of the food item to be liked.
+ * @param {number} userId The ID of the user who is liking the food item.
+ * @returns {Promise<void>} Resolves when the operation is complete.
+ * @throws {Error} If the database query fails.
+ */
+const likeFoodItem = async (foodId, userId) => {
+  const sql = `INSERT INTO user_favourite_food (user_id, food_id) VALUES (?, ?)`;
+  const params = [userId, foodId];
+  await promisePool.query(sql, params);
+};
 
 /**
  * Removes a food from a restaurant's menu.
@@ -134,4 +147,9 @@ const updateFood = async (id, food) => {
   return true;
 };
 
-export { listFoodsByRestaurant, removeFoodByRestaurant, updateFood };
+export {
+  listFoodsByRestaurant,
+  likeFoodItem,
+  removeFoodByRestaurant,
+  updateFood,
+};

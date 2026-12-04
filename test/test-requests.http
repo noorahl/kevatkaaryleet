@@ -35,7 +35,12 @@ Content-Type: application/json
   }
 
 ### delete announcement by announcement id
-DELETE  {{apiUrl}}/announcement/4
+DELETE  {{apiUrl}}/announcement/6
+
+//menu test
+
+### delete food from restaurant menu
+DELETE {{apiUrl}}/menu/1/food/6
 
 
 //user test

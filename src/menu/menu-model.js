@@ -51,4 +51,28 @@ const listFoodsByRestaurant = async (restaurantId, restrictionCode = null) => {
   return rows;
 };
 
-export { listFoodsByRestaurant };
+/**
+ * Removes a food from a restaurant's menu.
+ *
+ * @param {number} restaurantId Restaurant ID.
+ * @param {number} foodId Food ID.
+ * @returns {Promise<boolean>} Returns true if a food was removed,
+ * otherwise false.
+ */
+
+const removeFoodByRestaurant = async (restaurantId, foodId) => {
+  const [result] = await promisePool.execute(
+    `DELETE FROM Restaurant_Food
+     WHERE restaurant_id = ?
+     AND food_id = ?`,
+    [restaurantId, foodId],
+  );
+
+  if (result.affectedRows === 0) {
+    return false;
+  }
+
+  return true;
+};
+
+export { listFoodsByRestaurant, removeFoodByRestaurant };

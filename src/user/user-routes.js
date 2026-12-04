@@ -1,6 +1,6 @@
 import express from "express";
 
-import { updateUserData } from "./user-model.js";
+import { updateUser } from "./user-controller.js";
 import { authenticateToken } from "../middlewares/authentication.js";
 
 const userRouter = express.Router();
@@ -18,6 +18,6 @@ const userRouter = express.Router();
  *
  * @apiSuccess {String} message User information updated successfully.
  */
-userRouter.put("/updateUser/:userId", authenticateToken, updateUserData);
+userRouter.put("/updateUser/:userId", authenticateToken, updateUser);
 
 export default userRouter;

@@ -1,3 +1,5 @@
+import promisePool from "../../utils/database.js";
+
 /**
  * Update user data in the database.
  *

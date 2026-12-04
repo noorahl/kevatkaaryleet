@@ -49,4 +49,33 @@ const getMenuByRestaurant = async (req, res) => {
   }
 };
 
-export { getMenuByRestaurant };
+/**
+ * Add a food item to a user's list of favorite foods.
+ *
+ * @param {import("express").Request} req Express request containing the food ID and user ID.
+ * @param {import("express").Response} res Express response.
+ * @returns {Promise<void>} Resolves after sending the response.
+ */
+const postLikeFood = async (req, res) => {
+  try {
+    const foodId = Number(req.params.foodId);
+    const userId = Number(req.body.userId);
+
+    if (!Number.isInteger(foodId) || foodId <= 0) {
+      return res.status(400).json({ message: "Virheellinen ruoka-ID" });
+    }
+
+    if (!Number.isInteger(userId) || userId <= 0) {
+      return res.status(400).json({ message: "Virheellinen käyttäjä-ID" });
+    }
+
+    await likeFoodItem(foodId, userId);
+
+    res.json({ message: "Ruoka lisätty suosikkeihin" });
+  } catch (err) {
+    console.error("Error liking food item:", err);
+    res.status(500).json({ message: "Virhe lisättäessä ruokaa suosikkeihin" });
+  }
+};
+
+export { getMenuByRestaurant, postLikeFood };

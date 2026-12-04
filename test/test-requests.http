@@ -43,6 +43,22 @@ DELETE  {{apiUrl}}/announcement/6
 DELETE {{apiUrl}}/menu/1/food/6
 
 
+### update food from restaurant menu
+PUT {{apiUrl}}/menu/food/7
+Content-Type: application/json
+
+{
+  "name_fi": "Kana wokki",
+  "name_eng": "Chicken wok",
+  "description_fi": "Tulinen kana-annos",
+  "description_eng": "Spicy chicken dish",
+  "image_url": "/images/kana-wokki.jpg",
+  "is_available": true,
+  "price": 15.00,
+  "category_id": 2
+}
+
+
 //user test
 
 ### Check if username exists

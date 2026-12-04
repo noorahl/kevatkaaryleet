@@ -82,8 +82,6 @@ const postLikeFood = async (req, res) => {
   }
 };
 
-export { getMenuByRestaurant, postLikeFood };
-
 /**
  * Removes a food from a restaurant's menu.
  *

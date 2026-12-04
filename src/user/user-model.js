@@ -7,7 +7,7 @@
  * @throws {Error} If the database query fails.
  */
 const updateUserData = async (userId, userData) => {
-  sql = `UPDATE user SET ? WHERE user_id = ?`;
+  const sql = `UPDATE user SET ? WHERE user_id = ?`;
   const params = [userData, userId];
   await promisePool.query(sql, params);
 };

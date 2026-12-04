@@ -1,3 +1,4 @@
+import bcrypt from "bcrypt";
 import { updateUserData } from "./user-model.js";
 
 /**
@@ -16,6 +17,11 @@ const updateUser = async (req, res) => {
 
     if (!Number.isInteger(userId) || userId <= 0) {
       return res.status(400).json({ message: "Virheellinen käyttäjä-ID" });
+    }
+
+    if (userData.password) {
+      userData.password_hash = await bcrypt.hash(userData.password, 12);
+      delete userData.password;
     }
 
     await updateUserData(userId, userData);

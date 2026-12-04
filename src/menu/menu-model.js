@@ -75,4 +75,63 @@ const removeFoodByRestaurant = async (restaurantId, foodId) => {
   return true;
 };
 
-export { listFoodsByRestaurant, removeFoodByRestaurant };
+/**
+ * Updates food.
+ *
+ * @param {number} id Food ID.
+ * @param {Object} food Updated food data.
+ * @returns {Promise<boolean>} Returns true if the food was updated,
+ * otherwise false.
+ */
+
+const updateFood = async (id, food) => {
+  const [result] = await promisePool.execute(
+    `UPDATE Food
+     SET
+       name_fi = ?,
+       name_eng = ?,
+       description_fi = ?,
+       description_eng = ?,
+       image_url = ?,
+       is_available = ?,
+       price = ?,
+       category_id = ?
+     WHERE food_id = ?`,
+    [
+      food.name_fi,
+      food.name_eng,
+      food.description_fi,
+      food.description_eng,
+      food.image_url,
+      food.is_available,
+      food.price,
+      food.category_id,
+      id,
+    ],
+  );
+
+  if (result.affectedRows === 0) {
+    return false;
+  }
+
+  await promisePool.execute(
+    `DELETE FROM Food_Restrictions
+     WHERE food_id = ?`,
+    [id],
+  );
+
+  if (food.restrictions?.length) {
+    for (const restrictionId of food.restrictions) {
+      await promisePool.execute(
+        `INSERT INTO Food_Restrictions
+          (food_id, restriction_id)
+         VALUES (?, ?)`,
+        [id, restrictionId],
+      );
+    }
+  }
+
+  return true;
+};
+
+export { listFoodsByRestaurant, removeFoodByRestaurant, updateFood };

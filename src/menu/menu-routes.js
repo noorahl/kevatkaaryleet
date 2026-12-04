@@ -2,6 +2,7 @@ import express from "express";
 import {
   getMenuByRestaurant,
   removeFoodFromRestaurantById,
+  updateFoodById,
 } from "./menu-controller.js";
 
 import { body, param } from "express-validator";
@@ -38,7 +39,6 @@ menuRouter.get("/:restaurantId", getMenuByRestaurant);
  * @api {delete} /api/v1/menu/:restaurantId/food/:foodId Remove food from restaurant
  * @apiName RemoveFoodFromRestaurant
  * @apiGroup Menu
- * @apiVersion 1.0.0
  * @apiDescription Removes a food from a restaurant's menu.
  *
  * @apiParam {Number} restaurantId Restaurant ID.
@@ -54,5 +54,29 @@ menuRouter
     param("foodId").isNumeric(),
     removeFoodFromRestaurantById,
   );
+
+/**
+ * @api {put} /api/v1/menu/food/:foodId Update food
+ * @apiName UpdateFood
+ * @apiGroup Menu
+ * @apiDescription Updates an existing food item.
+ *
+ * @apiParam {Number} foodId Food ID.
+ *
+ * @apiBody {String} name_fi Food name in Finnish.
+ * @apiBody {String} name_eng Food name in English.
+ * @apiBody {String} [description_fi] Food description in Finnish.
+ * @apiBody {String} [description_eng] Food description in English.
+ * @apiBody {String} [image_url] Food image URL.
+ * @apiBody {Boolean} is_available Availability status.
+ * @apiBody {Number} price Food price.
+ * @apiBody {Number} category_id Food category ID.
+ *
+ * @apiSuccess {String} message Success message.
+ */
+
+menuRouter
+  .route("/food/:foodId")
+  .put(param("foodId").isNumeric(), updateFoodById);
 
 export default menuRouter;

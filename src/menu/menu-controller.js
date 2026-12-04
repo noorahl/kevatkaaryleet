@@ -1,4 +1,8 @@
-import { listFoodsByRestaurant, removeFoodByRestaurant } from "./menu-model.js";
+import {
+  listFoodsByRestaurant,
+  removeFoodByRestaurant,
+  updateFood,
+} from "./menu-model.js";
 
 /**
  * Get a restaurant's menu, optionally filtered by dietary restriction.
@@ -80,4 +84,32 @@ const removeFoodFromRestaurantById = async (req, res, next) => {
   }
 };
 
-export { getMenuByRestaurant, removeFoodFromRestaurantById };
+/**
+ * Updates food by ID.
+ *
+ * @param {import("express").Request} req Express request containing
+ * foodId and updated food data.
+ * @param {import("express").Response} res Express response.
+ * @param {import("express").NextFunction} next Express next function.
+ * @returns {Promise<void>} Resolves after sending a response.
+ */
+
+const updateFoodById = async (req, res, next) => {
+  try {
+    const food = await updateFood(req.params.foodId, req.body);
+
+    if (!food) {
+      const error = new Error("Ruokaa ei löytynyt");
+      error.status = 404;
+      return next(error);
+    }
+
+    res.json({
+      message: "Ruoka päivitetty!",
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
+export { getMenuByRestaurant, removeFoodFromRestaurantById, updateFoodById };

@@ -1,5 +1,5 @@
 import express from "express";
-import { getMenuByRestaurant } from "./menu-controller.js";
+import { getMenuByRestaurant, postLikeFood } from "./menu-controller.js";
 
 const menuRouter = express.Router();
 
@@ -28,5 +28,17 @@ const menuRouter = express.Router();
  * @apiError (500) MenuFetchFailed An error occurred while fetching the menu.
  */
 menuRouter.get("/:restaurantId", getMenuByRestaurant);
+
+/**
+ * @api {post} /api/v1/menu/like/:foodId Like a food item
+ * @apiName PostLikeFood
+ * @apiGroup Menu
+ * @apiVersion 1.0.0
+ * @apiDescription Adds a food item to a user's list of favorite foods.
+ *
+ * @apiParam {Number} foodId Food ID; must be a positive integer.
+ * @apiBody {Number} userId User ID; must be a positive integer.
+ */
+menuRouter.post("/like/:foodId", postLikeFood);
 
 export default menuRouter;

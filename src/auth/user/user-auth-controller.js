@@ -106,7 +106,7 @@ const postUser = async (req, res, next) => {
 
     res
       .status(201)
-      .json({ message: "User added successfully", User: user, token });
+      .json({ message: "User added successfully", user: user, token });
   } catch (error) {
     next(error);
   }

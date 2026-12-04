@@ -1,5 +1,10 @@
 import express from "express";
-import { getMenuByRestaurant } from "./menu-controller.js";
+import {
+  getMenuByRestaurant,
+  removeFoodFromRestaurantById,
+} from "./menu-controller.js";
+
+import { body, param } from "express-validator";
 
 const menuRouter = express.Router();
 
@@ -28,5 +33,26 @@ const menuRouter = express.Router();
  * @apiError (500) MenuFetchFailed An error occurred while fetching the menu.
  */
 menuRouter.get("/:restaurantId", getMenuByRestaurant);
+
+/**
+ * @api {delete} /api/v1/menu/:restaurantId/food/:foodId Remove food from restaurant
+ * @apiName RemoveFoodFromRestaurant
+ * @apiGroup Menu
+ * @apiVersion 1.0.0
+ * @apiDescription Removes a food from a restaurant's menu.
+ *
+ * @apiParam {Number} restaurantId Restaurant ID.
+ * @apiParam {Number} foodId Food ID.
+ *
+ * @apiSuccess {String} message Success message.
+ */
+
+menuRouter
+  .route("/:restaurantId/food/:foodId")
+  .delete(
+    param("restaurantId").isNumeric(),
+    param("foodId").isNumeric(),
+    removeFoodFromRestaurantById,
+  );
 
 export default menuRouter;

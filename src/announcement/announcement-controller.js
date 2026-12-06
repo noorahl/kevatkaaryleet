@@ -17,15 +17,9 @@ const getAnnouncementsById = async (req, res, next) => {
   try {
     const announcements = await listAllAnnouncements(req.params.id);
 
-    if (!announcements) {
-      const error = new Error("Tiedotteita ei löytynyt");
-      error.status = 404;
-      return next(error);
-    }
-
     res.json({
       message: "Tiedotteet:",
-      data: announcements,
+      data: announcements ?? [],
     });
   } catch (error) {
     next(error);

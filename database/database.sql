@@ -252,6 +252,7 @@ CREATE TABLE Food_Discounts (
 );
 
 /* INSERT DATA */
+
 INSERT INTO Order_Status (status_fi, status_eng) VALUES
 ('Odottaa käsittelyä', 'Pending'),
 ('Käsittelyssä', 'Processing'),
@@ -325,11 +326,51 @@ INSERT INTO Food_Restrictions (food_id, restriction_id) VALUES
 (18, 2); /* Mangovanukas Gluteeniton */
 
 INSERT INTO Restaurant (info_text_fi, info_text_eng, phone_number, name, address, email, opening_hours) VALUES
-('Tervetuloa nauttimaan aidon kiinalaisen keittiön herkullisista mauista Espoon sydämessä! Ravintolamme tarjoaa monipuolisen valikoiman perinteisiä kiinalaisia ruokia, joissa yhdistyvät tuoreet raaka-aineet, huolella valmistetut annokset ja ainutlaatuiset maut.', 'Discover the delicious flavors of authentic Chinese cuisine in the heart of Espoo! Our restaurant offers a wide selection of traditional Chinese dishes, prepared with fresh ingredients, care, and passion.', '040 9913146', 'Kevätkääryle', 'Leppävaarankatu 3, 02600 Espoo', 'kevätkääryleEspoo@gmail.com', 'ma-su klo 10-20'),
-('Tervetuloa nauttimaan aidon kiinalaisen keittiön herkullisista mauista Helsingin sydämessä! Ravintolamme tarjoaa monipuolisen valikoiman perinteisiä kiinalaisia ruokia, joissa yhdistyvät tuoreet raaka-aineet, huolella valmistetut annokset ja ainutlaatuiset maut.', 'Discover the delicious flavors of authentic Chinese cuisine in the heart of Helsinki! Our restaurant offers a wide selection of traditional Chinese dishes, prepared with fresh ingredients, care, and passion.', '040 8724534', 'Kevätkääryle', 'Urho Kekkosen katu 1, 00100 Helsinki', 'kevätkääryleHelsinki@gmail.com', 'ma-su klo 10-20'),
-('Tervetuloa nauttimaan aidon kiinalaisen keittiön herkullisista mauista Tampereen sydämessä! Ravintolamme tarjoaa monipuolisen valikoiman perinteisiä kiinalaisia ruokia, joissa yhdistyvät tuoreet raaka-aineet, huolella valmistetut annokset ja ainutlaatuiset maut.', 'Discover the delicious flavors of authentic Chinese cuisine in the heart of Tampere! Our restaurant offers a wide selection of traditional Chinese dishes, prepared with fresh ingredients, care, and passion.', '040 4467644', 'Kevätkääryle', 'Vuolteenkatu 1, 33100 Tampere', 'kevätkääryleTampere@gmail.com', 'ma-su klo 10-20'),
-('Tervetuloa nauttimaan aidon kiinalaisen keittiön herkullisista mauista Oulun sydämessä! Ravintolamme tarjoaa monipuolisen valikoiman perinteisiä kiinalaisia ruokia, joissa yhdistyvät tuoreet raaka-aineet, huolella valmistetut annokset ja ainutlaatuiset maut.', 'Discover the delicious flavors of authentic Chinese cuisine in the heart of Oulu! Our restaurant offers a wide selection of traditional Chinese dishes, prepared with fresh ingredients, care, and passion.', '040 5793274', 'Kevätkääryle', 'Isokatu 25, 90100 Oulu', 'kevätkääryleOulu@gmail.com', 'ma-su klo 10-20'),
-('Tervetuloa nauttimaan aidon kiinalaisen keittiön herkullisista mauista Turun sydämessä! Ravintolamme tarjoaa monipuolisen valikoiman perinteisiä kiinalaisia ruokia, joissa yhdistyvät tuoreet raaka-aineet, huolella valmistetut annokset ja ainutlaatuiset maut.', 'Discover the delicious flavors of authentic Chinese cuisine in the heart of Turku! Our restaurant offers a wide selection of traditional Chinese dishes, prepared with fresh ingredients, care, and passion.', '040 8838754', 'Kevätkääryle', 'Yliopistonkatu 20, 20100 Turku', 'kevätkääryleTurku@gmail.com', 'ma-su klo 10-20');
+(
+  'Lämpimästi tervetuloa viihtyisään ja tilavaan ravintolaamme Leppävaaran ytimeen! Olemme erityisen lapsiystävällinen kohde, josta löytyy oma leikkinurkkaus perheen pienimmille sekä tilaa lastenvaunuille. Suuri, rauhoittava merivesiakvaario luo saliin ainutlaatuisen tunnelman, kun nautit tuoreista raaka-aineista valmistetuista kiinalaisista klassikoista.',
+  'Warmly welcome to our cozy and spacious restaurant in the heart of Leppävaara! We are a particularly child-friendly spot featuring a dedicated play corner for little ones and plenty of room for strollers. A large, calming saltwater fish tank creates a unique ambiance in the dining room while you enjoy classic Chinese dishes made from fresh ingredients.',
+  '040 9913146',
+  'Kevätkääryle Espoo',
+  'Leppävaarankatu 3, 02600 Espoo',
+  'kevätkääryleEspoo@gmail.com',
+  'ma-pe klo 10-20 la-su 12-20'
+),
+(
+  'Koe perinteisen kiinalaisen keittiön ja modernin kaupunkityylin yhdistelmä aivan Kampin sykkeessä. Sisustuksemme hurmaa tyylikkäillä punaisilla lyhdyillä, tummalla puulla ja suurilla panoraamaikkunoilla, joista avautuu upea näkymä vilkkaaseen Helsingin keskustaan. Täydellinen pysähdyspaikka niin nopealle lounaalle kuin tunnelmalliselle illalliselle.',
+  'Experience a blend of traditional Chinese cuisine and modern urban style right in the pulse of Kamppi. Our interior charms with elegant red lanterns, dark wood, and large panoramic windows offering great views of bustling central Helsinki. The perfect stop for both a quick lunch and an atmospheric dinner.',
+  '040 8724534',
+  'Kevätkääryle Helsinki',
+  'Urho Kekkosen katu 1, 00100 Helsinki',
+  'kevätkääryleHelsinki@gmail.com',
+  'ma-pe klo 11-20 la klo 12-20 su klo 12-18'
+),
+(
+  'Nauti aidon kiinalaisen ruoan mauista upeissa maisemissa Ratinan suvannon äärellä! Valoisasta ravintolasalistamme sekä kesäisin avoinna olevalta terassiltamme avautuu kaunis näkymä suoraan vesistölle. Ravintolamme rauhallinen sisustus ja sisätilojen pieni vesiputous tekevät ruokailuhetkestä rentouttavan elämyksen kaikenikäisille.',
+  'Enjoy authentic Chinese flavors with stunning scenery right by the Ratina basin! Our bright dining room and summer terrace offer beautiful views overlooking the water. The peaceful decor and a soothing indoor water feature make dining with us a relaxing experience for guests of all ages.',
+  '040 4467644',
+  'Kevätkääryle Tampere',
+  'Vuolteenkatu 1, 33100 Tampere',
+  'kevätkääryleTampere@gmail.com',
+  'ma-pe klo 10-20 la-su klo 12-22'
+),
+(
+  'Astu sisään lämpimään keitaaseen keskellä Oulun vilinää! Ravintolamme tunnetaan kodikkaasta ja perheystävällisestä ilmapiiristä, jossa lapsille on tarjolla omat annosvaihtoehdot ja puuhakirjoja. Käsintehdyt puuveistokset, pehmeä valaistus ja avokeittiöstä kantautuva tuoreiden mausteiden tuoksu takaavat viihtyisän ruokailuhetken.',
+  'Step into a warm oasis in the middle of Oulu! Our restaurant is known for its cozy, family-friendly atmosphere, offering special menu options and activity books for kids. Handcrafted wood carvings, soft lighting, and the aroma of fresh spices wafting from our open kitchen guarantee a welcoming visit.',
+  '040 5793274',
+  'Kevätkääryle Oulu',
+  'Isokatu 25, 90100 Oulu',
+  'kevätkääryleOulu@gmail.com',
+  'ma-pe klo 10-20 la klo 12-20 su suljettu'
+),
+(
+  'Tervetuloa herkuttelemaan Turun kävelykadun varrelle! Ravintolamme yhdistää historiallisen kivitalon tunnelman ja raikkaan itämaisen sisustuksen vehreine huonekasveineen. Ikkunapöydistä voit seurata Yliopistonkadun elämää samalla, kun nautit huolella valmistetuista, perinteisistä kiinalaisista makuelämyksistä.',
+  'Welcome to dine right along Turku’s pedestrian street! Our restaurant combines the charm of a historic stone building with fresh Oriental decor and lush indoor plants. From our window tables, you can watch life go by on Yliopistonkatu while savoring carefully prepared, traditional Chinese culinary delights.',
+  '040 8838754',
+  'Kevätkääryle Turku',
+  'Yliopistonkatu 20, 20100 Turku',
+  'kevätkääryleTurku@gmail.com',
+  'ma-pe klo 10-20 la-su 12-20'
+);
 
 /* Ravintolakohtainen menu */
 DELETE FROM Restaurant_Food;
@@ -370,3 +411,10 @@ Kana-maissikeitto, Kantonin kanaa hapanimeläkastikkeessa, Paistettua tofua wok-
 Porsaanliha Kung Po, Coca-cola 0,33L */
 DELETE FROM Restaurant_Food
 WHERE restaurant_id = 5 AND food_id IN (3, 4, 11, 15, 19);
+
+INSERT INTO Admin (password_hash, username, restaurant_id) VALUES
+('$2b$12$lBLLiyFQGwgvQ6G8BYnG.eHXgIwQyz1UgCSS0U8VaCvF.fzd.rkSq', 'admin1', 1),
+('$2b$12$Nyp90Un5DVboys4RmRGYbumwWKsDUIlXHVUFmzoLuUvramCGoyA9C', 'admin2', 2),
+('$2b$12$CRLN7eXwdXdS88He1YRIhuI9E3pskvrIPhbhin7J3DiMwK4PUUzdm', 'admin3', 3),
+('$2b$12$YhJsX5Wgzeq9bo5ZVY1nCuC4g52295qjnThIx0YtiFnDeX9D50Uq6', 'admin4', 4),
+('$2b$12$xV9.9/I/sny83lYgAGOAQeSYgqMiuXJ.RxE3xmM.zfOiW0ufuVIUG', 'admin5', 5);

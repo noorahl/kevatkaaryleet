@@ -3,9 +3,10 @@ import promisePool from "../../utils/database.js";
 /**
  * Fetch foods associated with a restaurant, optionally filtered by restriction.
  *
- * Each returned row includes the food columns and the Finnish and English
- * category names. When a restriction is provided, only foods associated with
- * that restriction are returned.
+ * Each returned row includes the food columns, Finnish and English category
+ * names, and an array of restriction codes (e.g. ["L", "G", "V"]). When a
+ * restriction is provided, only foods associated with that restriction are
+ * returned.
  *
  * @param {number} restaurantId ID of the restaurant.
  * @param {string|null} [restrictionCode=null] Restriction code, such as `L`,
@@ -14,42 +15,46 @@ import promisePool from "../../utils/database.js";
  * @throws {Error} If the database query fails.
  */
 const listFoodsByRestaurant = async (restaurantId, restrictionCode = null) => {
-  let sql = `
-    SELECT DISTINCT
+  const params = [restaurantId];
+  let havingClause = "";
+
+  if (restrictionCode !== null) {
+    havingClause = "HAVING FIND_IN_SET(?, restrictions) > 0";
+    params.push(restrictionCode);
+  }
+
+  const sql = `
+    SELECT
       f.*,
       fc.name_fi AS category_name_fi,
-      fc.name_eng AS category_name_eng
+      fc.name_eng AS category_name_eng,
+      GROUP_CONCAT(DISTINCT r.code ORDER BY r.restriction_id SEPARATOR ',') AS restrictions
     FROM Food f
     INNER JOIN Restaurant_Food rf
       ON f.food_id = rf.food_id
     LEFT JOIN Food_Category fc
       ON f.category_id = fc.category_id
+    LEFT JOIN Food_Restrictions fr
+      ON f.food_id = fr.food_id
+    LEFT JOIN Restrictions r
+      ON fr.restriction_id = r.restriction_id
+    WHERE rf.restaurant_id = ?
+    GROUP BY
+      f.food_id,
+      fc.name_fi,
+      fc.name_eng
+    ${havingClause}
+    ORDER BY f.category_id, f.food_id
   `;
-  const params = [];
-
-  // Join restriction tables only when filtering by a restriction.
-  if (restrictionCode !== null) {
-    sql += `
-      INNER JOIN Food_Restrictions fr
-        ON f.food_id = fr.food_id
-      INNER JOIN Restrictions r
-        ON fr.restriction_id = r.restriction_id
-    `;
-  }
-
-  sql += " WHERE rf.restaurant_id = ?";
-  params.push(restaurantId);
-
-  if (restrictionCode !== null) {
-    sql += " AND r.code = ?";
-    params.push(restrictionCode);
-  }
-
-  sql += " ORDER BY f.category_id, f.food_id";
 
   const [rows] = await promisePool.query(sql, params);
-  return rows;
+
+  return rows.map((row) => ({
+    ...row,
+    restrictions: row.restrictions ? row.restrictions.split(",") : [],
+  }));
 };
+
 /**
  * Add a food item to a user's list of favorite foods.
  *
@@ -72,7 +77,6 @@ const likeFoodItem = async (foodId, userId) => {
  * @returns {Promise<boolean>} Returns true if a food was removed,
  * otherwise false.
  */
-
 const removeFoodByRestaurant = async (restaurantId, foodId) => {
   const [result] = await promisePool.execute(
     `DELETE FROM Restaurant_Food
@@ -96,7 +100,6 @@ const removeFoodByRestaurant = async (restaurantId, foodId) => {
  * @returns {Promise<boolean>} Returns true if the food was updated,
  * otherwise false.
  */
-
 const updateFood = async (id, food) => {
   const [result] = await promisePool.execute(
     `UPDATE Food

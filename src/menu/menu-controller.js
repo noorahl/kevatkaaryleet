@@ -1,5 +1,6 @@
 import {
   listFoodsByRestaurant,
+  likeFoodItem,
   removeFoodByRestaurant,
   updateFood,
   addFood,
@@ -24,16 +25,17 @@ const getMenuByRestaurant = async (req, res) => {
       return res.status(400).json({ message: "Virheellinen ravintolan ID" });
     }
 
-    let restrictionCode = null;
-    if (req.query.restriction !== undefined) {
-      restrictionCode = String(req.query.restriction).trim().toUpperCase();
+    const rawRestriction =
+      req.query.restriction !== undefined
+        ? String(req.query.restriction).trim().toUpperCase()
+        : "";
+    const restrictionCode = rawRestriction || null;
 
-      const allowedCodes = ["L", "G", "V"];
-      if (!allowedCodes.includes(restrictionCode)) {
-        return res
-          .status(400)
-          .json({ message: "Virheellinen ruokavaliokoodi" });
-      }
+    if (
+      restrictionCode !== null &&
+      !["L", "G", "V"].includes(restrictionCode)
+    ) {
+      return res.status(400).json({ message: "Virheellinen ruokavaliokoodi" });
     }
 
     const foods = await listFoodsByRestaurant(restaurantId, restrictionCode);
@@ -90,9 +92,8 @@ const postLikeFood = async (req, res) => {
  * restaurantId and foodId.
  * @param {import("express").Response} res Express response.
  * @param {import("express").NextFunction} next Express next function.
- * @returns {Promise<void>} Resolves after sending a response.
+ * @returns {Promise<void>} Resolves after sending the response.
  */
-
 const removeFoodFromRestaurantById = async (req, res, next) => {
   try {
     const food = await removeFoodByRestaurant(
@@ -121,9 +122,8 @@ const removeFoodFromRestaurantById = async (req, res, next) => {
  * foodId and updated food data.
  * @param {import("express").Response} res Express response.
  * @param {import("express").NextFunction} next Express next function.
- * @returns {Promise<void>} Resolves after sending a response.
+ * @returns {Promise<void>} Resolves after sending the response.
  */
-
 const updateFoodById = async (req, res, next) => {
   try {
     const food = await updateFood(req.params.foodId, req.body);

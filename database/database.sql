@@ -146,11 +146,17 @@ CREATE TABLE User_favourite_Food (
 
 CREATE TABLE `Order` (
 	order_id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
-	user_id INT NOT NULL,
+	user_id INT NULL,
 	restaurant_id INT NOT NULL,
 	status_id INT NOT NULL,
 	total_price DECIMAL(10, 2) NOT NULL,
 	delivery_address VARCHAR(100) NOT NULL,
+	first_name VARCHAR(50) NOT NULL,
+	last_name VARCHAR(50) NOT NULL,
+	email VARCHAR(50) NOT NULL,
+	address VARCHAR(100) NOT NULL,
+	postal_code VARCHAR(20) NOT NULL,
+	city VARCHAR(100) NOT NULL,
 	created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
 
 	CONSTRAINT fk_User
@@ -323,7 +329,22 @@ INSERT INTO Food_Restrictions (food_id, restriction_id) VALUES
 (14, 1), /* Friteerattua porsaanlihaa hapanimeläkastikkeessa Laktoositon */
 (15, 1), /* Porsaanliha Kung Po Laktoositon */
 (18, 1), /* Mangovanukas Laktoositon */
-(18, 2); /* Mangovanukas Gluteeniton */
+(18, 2), /* Mangovanukas Gluteeniton */
+(19, 1), /* Coca cola kaikki */
+(19, 2),
+(19, 3),
+(20, 1), /* Coca cola zero kaikki */
+(20, 2),
+(20, 3),
+(21, 1), /* Fanta kaikki */
+(21, 2),
+(21, 3),
+(22, 1), /* kivennäisvesi kaikki */
+(22, 2),
+(22, 3),
+(23, 1), /* pillimehu kaikki */
+(23, 2),
+(23, 3);
 
 INSERT INTO Restaurant (info_text_fi, info_text_eng, phone_number, name, address, email, opening_hours) VALUES
 (
@@ -384,15 +405,15 @@ CROSS JOIN Food f;
 /* Poista alkuruokia, pääruokia, jälkiruokia sekä juomia jokaisesta ravintolasta */
 
 /* Espoosta poistettu:
-Kana-maissikeitto, Naudanliha Chop Suey, Porsaanliha Kung Po, Fanta 0,33L, Mansikka pillimehu 0,2L*/
+Kana-maissikeitto, Naudanliha Chop Suey, Porsaanliha Kung Po, Fanta 0,33L*/
 DELETE FROM Restaurant_Food
-WHERE restaurant_id = 1 AND food_id IN (3, 8, 15, 21, 23);
+WHERE restaurant_id = 1 AND food_id IN (3, 8, 15, 21);
 
 /* Helsingistä poistettu:
 Kana Kevätkääryleet 4KPL, Kana-maissikeitto, Peking naudanlihaa, Tofua Chilikastikkeessa,
-Paahdettua porsaanlihaa grillikastikkeessa, Paistettua vaniljajäätelöä, Kivennäisvesi 0,33L*/
+Paahdettua porsaanlihaa grillikastikkeessa, Paistettua vaniljajäätelöä*/
 DELETE FROM Restaurant_Food
-WHERE restaurant_id = 2 AND food_id IN (2, 3, 7, 10, 13, 17, 22);
+WHERE restaurant_id = 2 AND food_id IN (2, 3, 7, 10, 13, 17);
 
 /* Tampereelta poistettu:
 Kasvis Kevätkääryleet 4KPL, Kana Kung Po, Naudanlihaa Satay-kastikkeessa,
@@ -402,9 +423,9 @@ WHERE restaurant_id = 3 AND food_id IN (1, 5, 9, 14, 18);
 
 /* Oulusta poistettu:
 Kasvis Kevätkääryleet 4KPL, Kana Kevätkääryleet 4KPL, Paistettua riisiä kanaa ja vihanneksia,
-Vihanneksia ja cashewpähkinöitä, Friteerattua banaania, Coca-cola ZERO 0,33L, Fanta 0,33L*/
+Vihanneksia ja cashewpähkinöitä, Friteerattua banaania, Coca-cola ZERO 0,33L*/
 DELETE FROM Restaurant_Food
-WHERE restaurant_id = 4 AND food_id IN (1, 2, 6, 12, 16, 20, 21);
+WHERE restaurant_id = 4 AND food_id IN (1, 2, 6, 12, 16, 20);
 
 /* Turusta poistettu:
 Kana-maissikeitto, Kantonin kanaa hapanimeläkastikkeessa, Paistettua tofua wok-vihanneksilla,
@@ -418,3 +439,14 @@ INSERT INTO Admin (password_hash, username, restaurant_id) VALUES
 ('$2b$12$CRLN7eXwdXdS88He1YRIhuI9E3pskvrIPhbhin7J3DiMwK4PUUzdm', 'admin3', 3),
 ('$2b$12$YhJsX5Wgzeq9bo5ZVY1nCuC4g52295qjnThIx0YtiFnDeX9D50Uq6', 'admin4', 4),
 ('$2b$12$xV9.9/I/sny83lYgAGOAQeSYgqMiuXJ.RxE3xmM.zfOiW0ufuVIUG', 'admin5', 5);
+
+INSERT INTO announcement (title, content, announcement_date, restaurant_id) VALUES
+('Kevätkääryle nettisivut ja -tilaus ovat nyt auki!', 'Tilaa maukkaat ruoat Kevätkääryleestä suoraan kotisohvallesi uuden sivustomme kautta.', '2026.07.03', 1),
+('Kevätkääryle nettisivut ja -tilaus ovat nyt auki!', 'Tilaa maukkaat ruoat Kevätkääryleestä suoraan kotisohvallesi uuden sivustomme kautta.', '2026.07.03', 2),
+('Kevätkääryle nettisivut ja -tilaus ovat nyt auki!', 'Tilaa maukkaat ruoat Kevätkääryleestä suoraan kotisohvallesi uuden sivustomme kautta.', '2026.07.03', 3),
+('Kevätkääryle nettisivut ja -tilaus ovat nyt auki!', 'Tilaa maukkaat ruoat Kevätkääryleestä suoraan kotisohvallesi uuden sivustomme kautta.', '2026.07.03', 4),
+('Kevätkääryle nettisivut ja -tilaus ovat nyt auki!', 'Tilaa maukkaat ruoat Kevätkääryleestä suoraan kotisohvallesi uuden sivustomme kautta.', '2026.07.03', 5),
+('Kevätkääryle saapuu Ouluun!', 'Tule herkulliselle lounaalle Oulun ravintolamme avajaisiin 25.10.2026. Avajaisten kunniaksi kaikista pääruoista -50%! Osoitteemme on Isokatu 25, 90100 Oulu.', '2026.09.15', 4),
+('Turun ravintola kiinni', 'Kevätkääryle Turku on kiinni 1.10-8.10. remontin vuoksi. Pahoittelemme tästä aiheutuvaa haittaa. Olemme 9.10. lähtien normaalisti auki, tervetuloa!', '2026.09.20', 5),
+('Halloween-kilpailu!', 'Pidämme halloween-asukilpailun 31.10.2026 kaikille 1-7 vuotiaille lapsille. Palkintona on jäätävän herkullisia herkkuja sekä karmaisevia juotavia. Kaikista jälkiruoista on -20% alennus, tervetuloa syömään koko perheen voimin!', '2026.10.01', 1);
+

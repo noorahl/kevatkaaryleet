@@ -25,7 +25,7 @@ router.use("/user", userRouter);
 
 router.use("/discounts", discountRouter);
 
-router.use("/order", orderRouter);
+router.use("/orders", orderRouter);
 
 // TODO: use userRouter for all /users endpoints
 //router.use("/users", userRouter);

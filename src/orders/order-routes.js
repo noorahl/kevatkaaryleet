@@ -1,6 +1,6 @@
 import express from "express";
 
-import { postToOrderHistory, putOrderStatus } from "./order-controller";
+import { postToOrderHistory, putOrderStatus } from "./order-controller.js";
 
 const orderRouter = express.Router();
 

@@ -30,6 +30,10 @@ const postLogin = async (req, res, next) => {
       adminUser.password_hash,
     );
 
+    if (!process.env.JWT_SECRET) {
+      throw new Error("JWT_SECRET is missing from environment variables");
+    }
+
     if (!passwordMatch) {
       const newError = new Error("Password doesn't match");
       newError.status = 401;
@@ -49,6 +53,7 @@ const postLogin = async (req, res, next) => {
 
     res.json({ user: adminWithNoPassword, token });
   } catch (error) {
+    console.log("admin login error: ", error);
     next(error);
   }
 };

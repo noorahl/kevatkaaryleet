@@ -2,6 +2,7 @@ import {
   listFoodsByRestaurant,
   removeFoodByRestaurant,
   updateFood,
+  addFood,
 } from "./menu-model.js";
 
 /**
@@ -112,4 +113,28 @@ const updateFoodById = async (req, res, next) => {
   }
 };
 
-export { getMenuByRestaurant, removeFoodFromRestaurantById, updateFoodById };
+const addFoodByRestaurant = async (req, res, next) => {
+  try {
+    const foodData = {
+      ...req.body,
+      image_url: req.file ? "/images/" + req.file.filename : null,
+    };
+
+    const food = await addFood(req.params.restaurantId, foodData);
+
+    if (!food) {
+      return res.sendStatus(400);
+    }
+
+    res.status(201).json(food);
+  } catch (error) {
+    next(error);
+  }
+};
+
+export {
+  getMenuByRestaurant,
+  removeFoodFromRestaurantById,
+  updateFoodById,
+  addFoodByRestaurant,
+};

@@ -6,6 +6,7 @@ import menuRouter from "./menu/menu-routes.js";
 import announcementRouter from "./announcement/announcement-routes.js";
 import userRouter from "./user/user-routes.js";
 import discountRouter from "./discount/discount-routes.js";
+import orderRouter from "./order/order-routes.js";
 
 const router = express.Router();
 

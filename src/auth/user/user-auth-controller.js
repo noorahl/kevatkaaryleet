@@ -164,7 +164,12 @@ const getCurrentUser = async (req, res, next) => {
       return next(error);
     }
 
-    res.json(user);
+    const { password_hash, ...userWithoutPassword } = user;
+
+    res.json({
+      ...userWithoutPassword,
+      role: "user",
+    });
   } catch (error) {
     next(error);
   }

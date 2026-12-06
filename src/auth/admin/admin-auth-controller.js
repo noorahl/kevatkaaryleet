@@ -17,8 +17,6 @@ const postLogin = async (req, res, next) => {
   try {
     const adminUser = await findAdminByUsername(req.body.username);
 
-    console.log(adminUser);
-
     if (!adminUser) {
       const newError = new Error("No admin was found!");
       newError.status = 401;
@@ -53,7 +51,6 @@ const postLogin = async (req, res, next) => {
 
     res.json({ user: adminWithNoPassword, token });
   } catch (error) {
-    console.log("admin login error: ", error);
     next(error);
   }
 };

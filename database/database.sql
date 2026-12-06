@@ -146,7 +146,7 @@ CREATE TABLE User_favourite_Food (
 
 CREATE TABLE `Order` (
 	order_id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
-	user_id INT NOT NULL,
+	user_id INT,
 	restaurant_id INT NOT NULL,
 	status_id INT NOT NULL,
 	total_price DECIMAL(10, 2) NOT NULL,

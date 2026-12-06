@@ -150,9 +150,61 @@ const updateFood = async (id, food) => {
   return true;
 };
 
-export {
-  listFoodsByRestaurant,
-  likeFoodItem,
-  removeFoodByRestaurant,
-  updateFood,
+const addFood = async (restaurantId, food) => {
+  const [result] = await promisePool.execute(
+    `
+    INSERT INTO Food (
+      name_fi,
+      name_eng,
+      description_fi,
+      description_eng,
+      price,
+      is_available,
+      category_id,
+      image_url
+    )
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+    `,
+    [
+      food.name_fi,
+      food.name_eng,
+      food.description_fi,
+      food.description_eng,
+      food.price,
+      food.is_available,
+      food.category_id,
+      food.image_url,
+    ],
+  );
+
+  const foodId = result.insertId;
+
+  await promisePool.execute(
+    `
+    INSERT INTO Restaurant_Food
+    (restaurant_id, food_id)
+    VALUES (?, ?)
+    `,
+    [restaurantId, foodId],
+  );
+
+  if (food.restrictions?.length) {
+    for (const restrictionId of food.restrictions) {
+      await promisePool.execute(
+        `
+      INSERT INTO Food_Restrictions
+      (food_id, restriction_id)
+      VALUES (?, ?)
+      `,
+        [foodId, restrictionId],
+      );
+    }
+  }
+
+  return {
+    food_id: foodId,
+  };
 };
+
+export { listFoodsByRestaurant, likeFoodItem, removeFoodByRestaurant, updateFood, addFood };
+

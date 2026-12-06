@@ -4,8 +4,10 @@ import {
   postLikeFood,
   removeFoodFromRestaurantById,
   updateFoodById,
+  addFoodByRestaurant,
 } from "./menu-controller.js";
 import { body, param } from "express-validator";
+import { upload } from "../middlewares/upload.js";
 
 const menuRouter = express.Router();
 
@@ -33,7 +35,14 @@ const menuRouter = express.Router();
  *   restriction.
  * @apiError (500) MenuFetchFailed An error occurred while fetching the menu.
  */
-menuRouter.get("/:restaurantId", getMenuByRestaurant);
+menuRouter
+  .route("/:restaurantId")
+  .get(getMenuByRestaurant)
+  .post(
+    param("restaurantId").isNumeric(),
+    upload.single("image"),
+    addFoodByRestaurant,
+  );
 
 /**
  * @api {post} /api/v1/menu/like/:foodId Like a food item

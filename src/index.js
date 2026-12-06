@@ -6,6 +6,7 @@ import menuRouter from "./menu/menu-routes.js";
 import announcementRouter from "./announcement/announcement-routes.js";
 import userRouter from "./user/user-routes.js";
 import discountRouter from "./discount/discount-routes.js";
+import orderRouter from "./orders/order-routes.js";
 
 const router = express.Router();
 
@@ -23,6 +24,8 @@ router.use("/announcement", announcementRouter);
 router.use("/user", userRouter);
 
 router.use("/discounts", discountRouter);
+
+router.use("/order", orderRouter);
 
 // TODO: use userRouter for all /users endpoints
 //router.use("/users", userRouter);

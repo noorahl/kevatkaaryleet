@@ -9,12 +9,20 @@
     <h1>Ostoskori</h1>
     <form id="cart-container">
       <div id="info-container">
-        <label for="name">Nimi: </label>
+        <label for="firstName">Etunimi: </label>
         <input
           type="text"
-          id="name"
-          name="name"
-          placeholder="Nimi ja sukunimi"
+          id="firstName"
+          name="firstName"
+          placeholder="Etunimi"
+          required
+        />
+        <label for="lastName">Sukunimi: </label>
+        <input
+          type="text"
+          id="lastName"
+          name="lastName"
+          placeholder="Sukunimi"
           required
         />
         <label for="address">Osoite: </label>
@@ -23,6 +31,30 @@
           id="address"
           name="address"
           placeholder="Osoite"
+          required
+        />
+        <label for="postalCode">Postinumero: </label>
+        <input
+          type="text"
+          id="postalCode"
+          name="postalCode"
+          placeholder="Postinumero"
+          required
+        />
+        <label for="city">Postitoimipaikka: </label>
+        <input
+          type="text"
+          id="city"
+          name="city"
+          placeholder="Postitoimipaikka"
+          required
+        />
+        <label for="email">Sähköposti: </label>
+        <input
+          type="email"
+          id="email"
+          name="email"
+          placeholder="Sähköposti"
           required
         />
         <label for="phone">Puhelinnumero: </label>

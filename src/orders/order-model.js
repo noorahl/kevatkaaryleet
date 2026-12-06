@@ -10,13 +10,20 @@ const saveOrderToHistory = async (orderId, statusId) => {
 };
 
 /**
- * Creates a new order, its items, and its initial status history entry.
+ * Creates a new order, its items, and logs initial status history
+ * only when the user is logged in.
  */
 const createOrder = async ({
   userId = null,
   restaurantId,
   totalPrice,
   deliveryAddress,
+  firstName,
+  lastName,
+  email,
+  address,
+  postalCode,
+  city,
   items,
 }) => {
   const connection = await promisePool.getConnection();
@@ -27,12 +34,32 @@ const createOrder = async ({
     const safeRestaurantId = restaurantId ?? null;
     const safeTotalPrice = totalPrice ?? null;
     const safeDeliveryAddress = deliveryAddress ?? null;
+    const safeFirstName = firstName ?? null;
+    const safeLastName = lastName ?? null;
+    const safeEmail = email ?? null;
+    const safeAddress = address ?? null;
+    const safePostalCode = postalCode ?? null;
+    const safeCity = city ?? null;
+    const isLoggedIn = safeUserId !== null && safeUserId !== undefined;
 
     // Insert parent order with status_id = 1 (Odottaa käsittelyä)
     const [orderResult] = await connection.execute(
-      `INSERT INTO \`Order\` (user_id, restaurant_id, status_id, total_price, delivery_address)
-       VALUES (?, ?, 1, ?, ?)`,
-      [safeUserId, safeRestaurantId, safeTotalPrice, safeDeliveryAddress],
+      `INSERT INTO \`Order\`
+       (user_id, restaurant_id, status_id, total_price, delivery_address,
+        first_name, last_name, email, address, postal_code, city)
+       VALUES (?, ?, 1, ?, ?, ?, ?, ?, ?, ?, ?)`,
+      [
+        safeUserId,
+        safeRestaurantId,
+        safeTotalPrice,
+        safeDeliveryAddress,
+        safeFirstName,
+        safeLastName,
+        safeEmail,
+        safeAddress,
+        safePostalCode,
+        safeCity,
+      ],
     );
     const orderId = orderResult.insertId;
 
@@ -48,12 +75,14 @@ const createOrder = async ({
       );
     }
 
-    // Log initial status in Order_History
-    await connection.execute(
-      `INSERT INTO Order_History (order_id, status_id)
-       VALUES (?, 1)`,
-      [orderId],
-    );
+    // Log initial status in Order_History only if user is logged in
+    if (isLoggedIn) {
+      await connection.execute(
+        `INSERT INTO Order_History (order_id, status_id)
+         VALUES (?, 1)`,
+        [orderId],
+      );
+    }
 
     await connection.commit();
     return {
@@ -61,6 +90,12 @@ const createOrder = async ({
       user_id: safeUserId,
       status_id: 1,
       status_fi: "Odottaa käsittelyä",
+      first_name: safeFirstName,
+      last_name: safeLastName,
+      email: safeEmail,
+      address: safeAddress,
+      postal_code: safePostalCode,
+      city: safeCity,
     };
   } catch (err) {
     await connection.rollback();
@@ -76,7 +111,8 @@ const createOrder = async ({
 const getOrderById = async (orderId) => {
   const [orderRows] = await promisePool.execute(
     `SELECT o.order_id, o.user_id, o.restaurant_id, o.total_price,
-            o.delivery_address, o.created_at,
+            o.delivery_address, o.first_name, o.last_name, o.email,
+            o.address, o.postal_code, o.city, o.created_at,
             os.order_status_id, os.status_fi, os.status_eng
      FROM \`Order\` o
      JOIN Order_Status os ON os.order_status_id = o.status_id
@@ -108,7 +144,8 @@ const getOrderById = async (orderId) => {
 const listOrdersByUserId = async (userId) => {
   const [rows] = await promisePool.execute(
     `SELECT o.order_id, o.user_id, o.restaurant_id, o.total_price,
-            o.delivery_address, o.created_at,
+            o.delivery_address, o.first_name, o.last_name, o.email,
+            o.address, o.postal_code, o.city, o.created_at,
             os.order_status_id, os.status_fi, os.status_eng
      FROM \`Order\` o
      JOIN Order_Status os ON os.order_status_id = o.status_id
@@ -120,25 +157,36 @@ const listOrdersByUserId = async (userId) => {
 };
 
 /**
- * Updates an order's current status in Order and appends a history entry.
+ * Updates an order's current status in Order and appends a history entry
+ * when the order belongs to a logged-in user.
  */
 const updateOrderStatus = async (orderId, statusId) => {
   const connection = await promisePool.getConnection();
   try {
     await connection.beginTransaction();
 
+    const safeOrderId = orderId ?? null;
+    const safeStatusId = statusId ?? null;
+
     await connection.execute(
       `UPDATE \`Order\`
        SET status_id = ?
        WHERE order_id = ?`,
-      [statusId ?? null, orderId ?? null],
+      [safeStatusId, safeOrderId],
     );
 
-    await connection.execute(
-      `INSERT INTO Order_History (order_id, status_id)
-       VALUES (?, ?)`,
-      [orderId ?? null, statusId ?? null],
+    const [[orderRow]] = await connection.execute(
+      `SELECT user_id FROM \`Order\` WHERE order_id = ?`,
+      [safeOrderId],
     );
+
+    if (orderRow?.user_id !== null && orderRow?.user_id !== undefined) {
+      await connection.execute(
+        `INSERT INTO Order_History (order_id, status_id)
+         VALUES (?, ?)`,
+        [safeOrderId, safeStatusId],
+      );
+    }
 
     await connection.commit();
   } catch (err) {
@@ -160,6 +208,12 @@ const getOrdersByRestaurant = async (restaurantId) => {
       o.restaurant_id,
       o.total_price,
       o.delivery_address,
+      o.first_name,
+      o.last_name,
+      o.email,
+      o.address,
+      o.postal_code,
+      o.city,
       o.created_at,
       os.status_eng,
       os.status_fi
@@ -183,6 +237,12 @@ const getOrdersByRestaurantAndStatus = async (restaurantId, statusId) => {
       o.restaurant_id,
       o.total_price,
       o.delivery_address,
+      o.first_name,
+      o.last_name,
+      o.email,
+      o.address,
+      o.postal_code,
+      o.city,
       o.created_at,
       os.status_eng,
       os.status_fi

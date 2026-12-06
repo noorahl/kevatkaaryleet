@@ -34,11 +34,44 @@ const postOrder = async (req, res, next) => {
       address,
       postalCode,
       city,
-      customerName,
+      firstName,
+      first_name,
+      lastName,
+      last_name,
+      email,
       phone,
       paymentMethod,
       items,
     } = req.body;
+
+    const toTrimmedString = (value) =>
+      typeof value === "string" ? value.trim() : "";
+
+    const resolvedFirstName = toTrimmedString(firstName ?? first_name);
+    const resolvedLastName = toTrimmedString(lastName ?? last_name);
+    const resolvedAddress = toTrimmedString(address);
+    const resolvedPostalCode = toTrimmedString(postalCode);
+    const resolvedCity = toTrimmedString(city);
+    const resolvedEmail = toTrimmedString(email);
+
+    if (
+      !resolvedFirstName ||
+      !resolvedLastName ||
+      !resolvedAddress ||
+      !resolvedPostalCode ||
+      !resolvedCity ||
+      !resolvedEmail
+    ) {
+      return res.status(400).json({
+        message:
+          "Etunimi, sukunimi, osoite, postinumero, postitoimipaikka ja sähköposti ovat pakollisia.",
+      });
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(resolvedEmail)) {
+      return res.status(400).json({
+        message: "Sähköpostiosoite on virheellinen.",
+      });
+    }
 
     const resolvedUserId = userId ?? user_id ?? null;
     const resolvedRestaurantId = restaurantId ?? restaurant_id ?? null;
@@ -46,7 +79,7 @@ const postOrder = async (req, res, next) => {
     const formattedAddress =
       deliveryAddress ??
       delivery_address ??
-      ([address, [postalCode, city].filter(Boolean).join(" ")]
+      ([resolvedAddress, [resolvedPostalCode, resolvedCity].filter(Boolean).join(" ")]
         .filter(Boolean)
         .join(", ") ||
         null);
@@ -62,10 +95,12 @@ const postOrder = async (req, res, next) => {
       restaurantId: resolvedRestaurantId,
       totalPrice: resolvedTotalPrice,
       deliveryAddress: formattedAddress,
-      customerName: customerName ?? null,
-      address: address ?? null,
-      postalCode: postalCode ?? null,
-      city: city ?? null,
+      firstName: resolvedFirstName,
+      lastName: resolvedLastName,
+      email: resolvedEmail,
+      address: resolvedAddress,
+      postalCode: resolvedPostalCode,
+      city: resolvedCity,
       phone: phone ?? null,
       paymentMethod: paymentMethod ?? null,
       items,

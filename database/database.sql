@@ -151,6 +151,12 @@ CREATE TABLE `Order` (
 	status_id INT NOT NULL,
 	total_price DECIMAL(10, 2) NOT NULL,
 	delivery_address VARCHAR(100) NOT NULL,
+	first_name VARCHAR(50) NOT NULL,
+	last_name VARCHAR(50) NOT NULL,
+	email VARCHAR(50) NOT NULL,
+	address VARCHAR(100) NOT NULL,
+	postal_code VARCHAR(20) NOT NULL,
+	city VARCHAR(100) NOT NULL,
 	created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
 
 	CONSTRAINT fk_User

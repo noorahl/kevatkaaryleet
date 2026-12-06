@@ -1,4 +1,8 @@
-import { saveOrderToHistory, updateOrderStatus } from "./order-model";
+import {
+  saveOrderToHistory,
+  updateOrderStatus,
+  getOrdersByRestaurantAndStatus,
+} from "./order-model.js";
 
 const postToOrderHistory = async (req, res) => {
   try {
@@ -25,5 +29,7 @@ const putOrderStatus = async (req, res) => {
     res.status(500).json({ message: "Order updating failed." });
   }
 };
+
+const getOrdersByStatus = async (req, res) => {};
 
 export { postToOrderHistory, putOrderStatus };

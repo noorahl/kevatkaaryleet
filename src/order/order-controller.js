@@ -32,13 +32,25 @@ const postOrder = async (req, res, next) => {
       total_price,
       deliveryAddress,
       delivery_address,
+      address,
+      postalCode,
+      city,
+      customerName,
+      phone,
+      paymentMethod,
       items,
     } = req.body;
 
     const resolvedUserId = userId ?? user_id ?? null;
-    const resolvedRestaurantId = restaurantId ?? restaurant_id;
-    const resolvedTotalPrice = totalPrice ?? total_price;
-    const resolvedDeliveryAddress = deliveryAddress ?? delivery_address;
+    const resolvedRestaurantId = restaurantId ?? restaurant_id ?? null;
+    const resolvedTotalPrice = totalPrice ?? total_price ?? null;
+    const formattedAddress =
+      deliveryAddress ??
+      delivery_address ??
+      ([address, [postalCode, city].filter(Boolean).join(" ")]
+        .filter(Boolean)
+        .join(", ") ||
+        null);
 
     if (!Array.isArray(items) || items.length === 0) {
       return res.status(400).json({
@@ -50,7 +62,13 @@ const postOrder = async (req, res, next) => {
       userId: resolvedUserId,
       restaurantId: resolvedRestaurantId,
       totalPrice: resolvedTotalPrice,
-      deliveryAddress: resolvedDeliveryAddress,
+      deliveryAddress: formattedAddress,
+      customerName: customerName ?? null,
+      address: address ?? null,
+      postalCode: postalCode ?? null,
+      city: city ?? null,
+      phone: phone ?? null,
+      paymentMethod: paymentMethod ?? null,
       items,
     });
 

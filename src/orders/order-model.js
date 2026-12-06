@@ -8,7 +8,13 @@ const saveOrderToHistory = async (orderId, statusId) => {
   await promisePool.query(sql, params);
 };
 
-const updateOrderStatus = async (orderId, statusId) => {};
+const updateOrderStatus = async (orderId, statusId) => {
+  const sql = "UPDATE Order_History SET status_id = ? WHERE order_id = ?";
+
+  const params = [statusId, orderId];
+
+  await promisePool.query(sql, params);
+};
 
 const getOrdersByRestaurant = async (restaurantId) => {
   const sql = `
@@ -32,4 +38,4 @@ const getOrdersByRestaurant = async (restaurantId) => {
   return rows;
 };
 
-export { saveOrderToHistory, getOrdersByRestaurant };
+export { saveOrderToHistory, getOrdersByRestaurant, updateOrderStatus };

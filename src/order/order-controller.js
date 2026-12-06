@@ -3,15 +3,14 @@ import {
   createOrder,
   getOrderById,
   listOrdersByUserId,
+  saveOrderToHistory,
+  updateOrderStatus,
+  getOrdersByRestaurant,
+  getOrdersByRestaurantAndStatus,
 } from "./order-model.js";
 
 /**
  * Creates a new order (supports both logged-in users and guest orders with userId = null).
- *
- * @param {import("express").Request} req Express request containing order details and items.
- * @param {import("express").Response} res Express response.
- * @param {import("express").NextFunction} next Express next function.
- * @returns {Promise<void>}
  */
 const postOrder = async (req, res, next) => {
   const errors = validationResult(req);
@@ -83,11 +82,6 @@ const postOrder = async (req, res, next) => {
 
 /**
  * Gets a single order's status and items by order_id (for guest or direct lookup).
- *
- * @param {import("express").Request} req Express request containing order ID in params.
- * @param {import("express").Response} res Express response.
- * @param {import("express").NextFunction} next Express next function.
- * @returns {Promise<void>}
  */
 const getOrderStatusById = async (req, res, next) => {
   const errors = validationResult(req);
@@ -99,7 +93,8 @@ const getOrderStatusById = async (req, res, next) => {
   }
 
   try {
-    const order = await getOrderById(req.params.id);
+    const orderId = req.params.id ?? req.params.orderId;
+    const order = await getOrderById(orderId);
 
     if (!order) {
       return res.status(404).json({
@@ -118,11 +113,6 @@ const getOrderStatusById = async (req, res, next) => {
 
 /**
  * Gets order history for a logged-in user by user_id.
- *
- * @param {import("express").Request} req Express request containing user ID in params.
- * @param {import("express").Response} res Express response.
- * @param {import("express").NextFunction} next Express next function.
- * @returns {Promise<void>}
  */
 const getOrdersByUser = async (req, res, next) => {
   const errors = validationResult(req);
@@ -145,4 +135,93 @@ const getOrdersByUser = async (req, res, next) => {
   }
 };
 
-export { postOrder, getOrderStatusById, getOrdersByUser };
+/**
+ * Logs an order status entry into Order_History.
+ */
+const postToOrderHistory = async (req, res, next) => {
+  const errors = validationResult(req);
+  if (!errors.isEmpty()) {
+    return res.status(400).json({
+      message: "Virheelliset historiatiedot.",
+      errors: errors.array(),
+    });
+  }
+
+  try {
+    const orderId = req.params.orderId ?? req.params.id;
+    const statusId = req.body?.statusId ?? req.body?.status_id;
+
+    await saveOrderToHistory(orderId, statusId);
+
+    res.status(201).json({
+      message: "Order saved successfully!",
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
+/**
+ * Updates an order's status and logs the change to Order_History.
+ */
+const putOrderStatus = async (req, res, next) => {
+  const errors = validationResult(req);
+  if (!errors.isEmpty()) {
+    return res.status(400).json({
+      message: "Virheelliset tilan päivitystiedot.",
+      errors: errors.array(),
+    });
+  }
+
+  try {
+    const orderId = req.params.orderId ?? req.params.id;
+    const statusId = req.body?.statusId ?? req.body?.status_id;
+
+    await updateOrderStatus(orderId, statusId);
+
+    res.status(200).json({
+      message: "Order updated successfully!",
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
+/**
+ * Fetches restaurant orders, optionally filtered by statusId.
+ */
+const getOrdersByStatus = async (req, res, next) => {
+  const errors = validationResult(req);
+  if (!errors.isEmpty()) {
+    return res.status(400).json({
+      message: "Virheelliset hakuparametrit.",
+      errors: errors.array(),
+    });
+  }
+
+  try {
+    const restaurantId = req.params.restaurantId ?? req.query.restaurantId;
+    const statusId = req.params.statusId ?? req.query.statusId;
+
+    const orders =
+      statusId != null && statusId !== ""
+        ? await getOrdersByRestaurantAndStatus(restaurantId, statusId)
+        : await getOrdersByRestaurant(restaurantId);
+
+    res.json({
+      message: "Tilaukset:",
+      data: orders ?? [],
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
+export {
+  postOrder,
+  getOrderStatusById,
+  getOrdersByUser,
+  postToOrderHistory,
+  putOrderStatus,
+  getOrdersByStatus,
+};

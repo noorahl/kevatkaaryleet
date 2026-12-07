@@ -174,7 +174,21 @@ const getOrdersByUser = async (req, res, next) => {
 };
 
 /**
- * Logs an order status entry into Order_History.
+ * Saves an order status entry to the Order_History table.
+ *
+ * Validates the request data, retrieves the order ID and status ID
+ * from the request, and saves the status entry to the order history.
+ *
+ * @async
+ * @function postToOrderHistory
+ * @param {import("express").Request} req - Express request object containing
+ * the order ID in the route parameters and the status ID in the request body.
+ * @param {import("express").Response} res - Express response object.
+ * @param {import("express").NextFunction} next - Express next middleware function
+ * used to forward errors to the error handler.
+ * @returns {Promise<import("express").Response|void>} Returns a 400 response
+ * if validation fails, a 201 response if the order history entry is saved,
+ * or forwards an error to the next middleware.
  */
 const postToOrderHistory = async (req, res, next) => {
   const errors = validationResult(req);
@@ -200,7 +214,22 @@ const postToOrderHistory = async (req, res, next) => {
 };
 
 /**
- * Updates an order's status and logs the change to Order_History.
+ * Updates an order's status and records the status change
+ * in the Order_History table.
+ *
+ * Validates the request data, retrieves the order ID and status ID,
+ * and updates the order's status.
+ *
+ * @async
+ * @function putOrderStatus
+ * @param {import("express").Request} req - Express request object containing
+ * the order ID in the route parameters and the new status ID in the request body.
+ * @param {import("express").Response} res - Express response object.
+ * @param {import("express").NextFunction} next - Express next middleware function
+ * used to forward errors to the error handler.
+ * @returns {Promise<import("express").Response|void>} Returns a 400 response
+ * if validation fails, a 200 response if the order status is updated,
+ * or forwards an error to the next middleware.
  */
 const putOrderStatus = async (req, res, next) => {
   const errors = validationResult(req);
@@ -226,7 +255,23 @@ const putOrderStatus = async (req, res, next) => {
 };
 
 /**
- * Fetches restaurant orders, optionally filtered by statusId.
+ * Retrieves orders belonging to a restaurant, optionally filtering
+ * the results by order status.
+ *
+ * Validates the request parameters, retrieves the restaurant ID and
+ * optional status ID, and fetches the matching orders.
+ *
+ * @async
+ * @function getOrdersByStatus
+ * @param {import("express").Request} req - Express request object containing
+ * the restaurant ID and optional status ID in the route parameters
+ * or query string.
+ * @param {import("express").Response} res - Express response object.
+ * @param {import("express").NextFunction} next - Express next middleware function
+ * used to forward errors to the error handler.
+ * @returns {Promise<import("express").Response|void>} Returns a 400 response
+ * if validation fails, a 200 response containing the matching orders
+ * if the request succeeds, or forwards an error to the next middleware.
  */
 const getOrdersByStatus = async (req, res, next) => {
   const errors = validationResult(req);

@@ -79,7 +79,10 @@ const postOrder = async (req, res, next) => {
     const formattedAddress =
       deliveryAddress ??
       delivery_address ??
-      ([resolvedAddress, [resolvedPostalCode, resolvedCity].filter(Boolean).join(" ")]
+      ([
+        resolvedAddress,
+        [resolvedPostalCode, resolvedCity].filter(Boolean).join(" "),
+      ]
         .filter(Boolean)
         .join(", ") ||
         null);

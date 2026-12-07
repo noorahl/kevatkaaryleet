@@ -157,8 +157,12 @@ const listOrdersByUserId = async (userId) => {
 };
 
 /**
- * Updates an order's current status in Order and appends a history entry
- * when the order belongs to a logged-in user.
+ * Updates an order's status and adds a history entry
+ * if the order belongs to a registered user.
+ *
+ * @param {number|string} orderId - The order ID.
+ * @param {number|string} statusId - The new status ID.
+ * @returns {Promise<void>} Resolves when the update is completed.
  */
 const updateOrderStatus = async (orderId, statusId) => {
   const connection = await promisePool.getConnection();
@@ -198,7 +202,10 @@ const updateOrderStatus = async (orderId, statusId) => {
 };
 
 /**
- * Fetches all orders for a given restaurant.
+ * Fetches all orders belonging to a specific restaurant.
+ *
+ * @param {number|string} restaurantId - The restaurant ID.
+ * @returns {Promise<Array>} List of restaurant orders.
  */
 const getOrdersByRestaurant = async (restaurantId) => {
   const sql = `
@@ -227,7 +234,11 @@ const getOrdersByRestaurant = async (restaurantId) => {
 };
 
 /**
- * Fetches orders for a restaurant filtered by status_id.
+ * Fetches orders for a specific restaurant filtered by status.
+ *
+ * @param {number|string} restaurantId - The restaurant ID.
+ * @param {number|string} statusId - The order status ID.
+ * @returns {Promise<Array>} List of matching orders.
  */
 const getOrdersByRestaurantAndStatus = async (restaurantId, statusId) => {
   const sql = `

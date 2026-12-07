@@ -35,6 +35,27 @@ const menuRouter = express.Router();
  *   restriction.
  * @apiError (500) MenuFetchFailed An error occurred while fetching the menu.
  */
+
+/**
+ * @api {post} /api/v1/menu/:restaurantId add Food By Restaurant
+ * @apiName addFoodByRestaurant
+ * @apiGroup Menu
+ * @apiDescription Creates a new food item for a restaurant.
+ *
+ * @apiParam {Number} restaurantId Restaurant ID.
+ *
+ * @apiBody {String} name_fi Food name in Finnish.
+ * @apiBody {String} name_eng Food name in English.
+ * @apiBody {String} description_fi Food description in Finnish.
+ * @apiBody {String} description_eng Food description in English.
+ * @apiBody {Number} price Food price.
+ * @apiBody {Boolean} is_available Food availability.
+ * @apiBody {Number} category_id Food category ID.
+ * @apiBody {String[]} [restrictions] Dietary restriction IDs.
+ * @apiBody {File} [image] Food image.
+ *
+ * @apiSuccess {Number} food_id Created food ID.
+ */
 menuRouter
   .route("/:restaurantId")
   .get(getMenuByRestaurant)
@@ -57,8 +78,8 @@ menuRouter
 menuRouter.post("/like/:foodId", postLikeFood);
 
 /**
- * @api {delete} /api/v1/menu/:restaurantId/food/:foodId Remove food from restaurant
- * @apiName RemoveFoodFromRestaurant
+ * @api {delete} /api/v1/menu/:restaurantId/food/:foodId Remove food from restaurant by ID
+ * @apiName removeFoodFromRestaurantById
  * @apiGroup Menu
  * @apiDescription Removes a food from a restaurant's menu.
  *
@@ -77,8 +98,8 @@ menuRouter
   );
 
 /**
- * @api {put} /api/v1/menu/food/:foodId Update food
- * @apiName UpdateFood
+ * @api {put} /api/v1/menu/food/:foodId Update food by ID
+ * @apiName updateFoodById
  * @apiGroup Menu
  * @apiDescription Updates an existing food item.
  *
@@ -98,6 +119,6 @@ menuRouter
 
 menuRouter
   .route("/food/:foodId")
-  .put(param("foodId").isNumeric(), updateFoodById);
+  .put(param("foodId").isNumeric(), upload.single("image"), updateFoodById);
 
 export default menuRouter;

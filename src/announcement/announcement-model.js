@@ -11,9 +11,6 @@ const listAllAnnouncements = async (id) => {
     "SELECT * FROM Announcement WHERE restaurant_id = ? ORDER BY announcement_id DESC",
     [id],
   );
-  if (rows.length === 0) {
-    return false;
-  }
   return rows;
 };
 
@@ -32,7 +29,7 @@ const addAnnouncement = async (announcement, id) => {
                VALUES (?, ?, ?)`;
   const params = [title, content, id];
   const [result] = await promisePool.execute(sql, params);
-  console.log("insert query result", result);
+
   if (result.affectedRows === 0) {
     return false;
   }

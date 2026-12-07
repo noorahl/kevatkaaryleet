@@ -126,7 +126,12 @@ const removeFoodFromRestaurantById = async (req, res, next) => {
  */
 const updateFoodById = async (req, res, next) => {
   try {
-    const food = await updateFood(req.params.foodId, req.body);
+    const foodData = {
+      ...req.body,
+      image_url: req.file ? "/images/" + req.file.filename : null,
+    };
+
+    const food = await updateFood(req.params.foodId, foodData);
 
     if (!food) {
       const error = new Error("Ruokaa ei löytynyt");
@@ -138,10 +143,20 @@ const updateFoodById = async (req, res, next) => {
       message: "Ruoka päivitetty!",
     });
   } catch (error) {
+    console.error(error);
     next(error);
   }
 };
 
+/**
+ * Creates a new food item for a restaurant.
+ *
+ * @param {import("express").Request} req Express request containing
+ * restaurantId, food data and image file.
+ * @param {import("express").Response} res Express response.
+ * @param {import("express").NextFunction} next Express next function.
+ * @returns {Promise<void>} Resolves after sending a response.
+ */
 
 const addFoodByRestaurant = async (req, res, next) => {
   try {

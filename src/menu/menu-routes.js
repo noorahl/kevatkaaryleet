@@ -2,14 +2,37 @@ import express from "express";
 import {
   getMenuByRestaurant,
   postLikeFood,
+  getFavoriteFoods,
+  deleteFavoriteFood,
   removeFoodFromRestaurantById,
   updateFoodById,
   addFoodByRestaurant,
 } from "./menu-controller.js";
 import { body, param } from "express-validator";
 import { upload } from "../middlewares/upload.js";
+import { authenticateToken } from "../middlewares/authentication.js";
 
 const menuRouter = express.Router();
+
+/**
+ * @api {get} /api/v1/menu/favorites Get the authenticated user's favorite foods
+ * @apiName GetFavoriteFoods
+ * @apiGroup Menu
+ * @apiHeader {String} Authorization Bearer user token.
+ */
+menuRouter.get("/favorites", authenticateToken, getFavoriteFoods);
+
+/**
+ * @api {post} /api/v1/menu/like/:foodId Add a food to the authenticated user's favorites
+ * @apiName PostLikeFood
+ * @apiGroup Menu
+ * @apiHeader {String} Authorization Bearer user token.
+ * @apiParam {Number} foodId Food ID; must be a positive integer.
+ */
+menuRouter
+  .route("/like/:foodId")
+  .post(param("foodId").isNumeric(), authenticateToken, postLikeFood)
+  .delete(param("foodId").isNumeric(), authenticateToken, deleteFavoriteFood);
 
 /**
  * @api {get} /api/v1/menu/:restaurantId Get a restaurant menu
@@ -64,18 +87,6 @@ menuRouter
     upload.single("image"),
     addFoodByRestaurant,
   );
-
-/**
- * @api {post} /api/v1/menu/like/:foodId Like a food item
- * @apiName PostLikeFood
- * @apiGroup Menu
- * @apiVersion 1.0.0
- * @apiDescription Adds a food item to a user's list of favorite foods.
- *
- * @apiParam {Number} foodId Food ID; must be a positive integer.
- * @apiBody {Number} userId User ID; must be a positive integer.
- */
-menuRouter.post("/like/:foodId", postLikeFood);
 
 /**
  * @api {delete} /api/v1/menu/:restaurantId/food/:foodId Remove food from restaurant by ID

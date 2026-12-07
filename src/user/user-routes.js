@@ -13,8 +13,13 @@ const userRouter = express.Router();
  *
  * @apiParam {Number} userId User's ID.
  * @apiBody {String} [name] User name.
+ * @apiBody {String} [lastname] User last name.
  * @apiBody {String} [email] User email address.
  * @apiBody {String} [phone_number] User phone number.
+ * @apiBody {String} [address] User street address.
+ * @apiBody {String} [postal_code] User postal code.
+ * @apiBody {String} [city] User city.
+ * @apiBody {String} [password] New user password.
  *
  * @apiSuccess {String} message User information updated successfully.
  */

@@ -38,6 +38,8 @@ CREATE TABLE User (
 	name VARCHAR(50),
 	lastname VARCHAR(50),
 	address VARCHAR(100),
+	postal_code VARCHAR(20),
+	city VARCHAR(100),
 	password_hash VARCHAR(255) NOT NULL,
 	username VARCHAR(255) NOT NULL UNIQUE
 );

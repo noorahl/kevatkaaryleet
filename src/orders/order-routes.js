@@ -40,6 +40,15 @@ orderRouter
   .route("/user/:userId")
   .get(param("userId").isNumeric(), getOrdersByUser);
 
+/**
+ * @api {get} /api/v1/order/restaurant/:restaurantId/status/:statusId Get Orders By Status
+ * @apiName getOrdersByStatus
+ * @apiGroup Order
+ * @apiDescription Retrieves orders for a restaurant filtered by status.
+ *
+ * @apiParam {Number} restaurantId Restaurant ID.
+ * @apiParam {Number} statusId Order status ID.
+ */
 orderRouter
   .route("/restaurant/:restaurantId/status/:statusId")
   .get(
@@ -48,6 +57,15 @@ orderRouter
     getOrdersByStatus,
   );
 
+/**
+ * @api {get} /api/v1/order/restaurant/:restaurantId Get Orders By Restaurant
+ * @apiName getOrdersByRestaurant
+ * @apiGroup Order
+ * @apiDescription Retrieves all orders for a restaurant, optionally filtered by status.
+ *
+ * @apiParam {Number} restaurantId Restaurant ID.
+ * @apiQuery {Number} [statusId] Order status ID.
+ */
 orderRouter
   .route("/restaurant/:restaurantId")
   .get(
@@ -56,6 +74,17 @@ orderRouter
     getOrdersByStatus,
   );
 
+/**
+ * @api {post} /api/v1/order/toHistory/:orderId Add Order To History
+ * @apiName postToOrderHistory
+ * @apiGroup Order
+ * @apiDescription Adds an order status entry to the order history.
+ *
+ * @apiParam {Number} orderId Order ID.
+ *
+ * @apiBody {Number} [statusId] Order status ID.
+ * @apiBody {Number} [status_id] Order status ID.
+ */
 orderRouter
   .route("/toHistory/:orderId")
   .post(
@@ -65,6 +94,17 @@ orderRouter
     postToOrderHistory,
   );
 
+/**
+ * @api {put} /api/v1/order/updateStatus/:orderId Update Order Status
+ * @apiName putOrderStatus
+ * @apiGroup Order
+ * @apiDescription Updates the status of an existing order.
+ *
+ * @apiParam {Number} orderId Order ID.
+ *
+ * @apiBody {Number} [statusId] New order status ID.
+ * @apiBody {Number} [status_id] New order status ID.
+ */
 orderRouter
   .route("/updateStatus/:orderId")
   .put(

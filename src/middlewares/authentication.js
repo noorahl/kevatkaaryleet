@@ -30,4 +30,33 @@ const authenticateToken = (req, res, next) => {
   }
 };
 
-export { authenticateToken };
+/**
+ * Authenticates a user when a Bearer token is supplied, while allowing guests.
+ */
+const authenticateTokenOptional = (req, res, next) => {
+  const authHeader = req.headers.authorization;
+  if (authHeader === undefined) {
+    return next();
+  }
+
+  const match = /^Bearer\s+(\S+)$/i.exec(authHeader);
+  if (!match) {
+    return res.status(401).send({ message: "Invalid authorization header" });
+  }
+
+  let user;
+  try {
+    user = jwt.verify(match[1], process.env.JWT_SECRET);
+  } catch (err) {
+    return res.status(403).send({ message: "Invalid token" });
+  }
+
+  if (!Number.isInteger(user?.user_id) || user.user_id <= 0) {
+    return res.status(403).send({ message: "Invalid user token" });
+  }
+
+  res.locals.user = user;
+  return next();
+};
+
+export { authenticateToken, authenticateTokenOptional };

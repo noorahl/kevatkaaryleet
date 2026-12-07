@@ -10,7 +10,7 @@ import {
 } from "./order-model.js";
 
 /**
- * Creates a new order (supports both logged-in users and guest orders with userId = null).
+ * Creates a new order for the authenticated user or as a guest.
  */
 const postOrder = async (req, res, next) => {
   const errors = validationResult(req);
@@ -23,8 +23,6 @@ const postOrder = async (req, res, next) => {
 
   try {
     const {
-      userId,
-      user_id,
       restaurantId,
       restaurant_id,
       totalPrice,
@@ -73,7 +71,7 @@ const postOrder = async (req, res, next) => {
       });
     }
 
-    const resolvedUserId = userId ?? user_id ?? null;
+    const resolvedUserId = res.locals.user?.user_id ?? null;
     const resolvedRestaurantId = restaurantId ?? restaurant_id ?? null;
     const resolvedTotalPrice = totalPrice ?? total_price ?? null;
     const formattedAddress =

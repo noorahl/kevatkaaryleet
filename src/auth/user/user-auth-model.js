@@ -16,8 +16,6 @@ const addUser = async (user) => {
 
   const [rows] = await promisePool.execute(sql, values);
 
-  console.log("rows", rows);
-
   if (rows.affectedRows === 0) {
     return false;
   }

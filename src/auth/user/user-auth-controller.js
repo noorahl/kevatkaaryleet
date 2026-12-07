@@ -22,8 +22,6 @@ const postLogin = async (req, res, next) => {
   try {
     const user = await findUserByUsername(req.body.username);
 
-    console.log(user);
-
     if (!user) {
       const newError = new Error("No user was found!");
       newError.status = 401;
@@ -90,8 +88,6 @@ const postUser = async (req, res, next) => {
     if (userData.error) {
       return next(new Error(userData.error));
     }
-
-    console.log(userData);
 
     const user = {
       user_id: userData.user_id,

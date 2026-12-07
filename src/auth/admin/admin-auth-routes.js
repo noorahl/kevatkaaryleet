@@ -38,6 +38,12 @@ authRouter
     postLogin,
   );
 
+/**
+ * @apiDefine AdminAuth
+ * @apiHeader {String} Authorization Bearer access token.
+ * @apiPermission Admin
+ * @apiDescription Requires a valid authentication token and admin privileges.
+ */
 authRouter.use(authenticateToken, requireAdmin);
 
 /**

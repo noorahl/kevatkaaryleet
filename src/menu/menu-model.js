@@ -147,6 +147,14 @@ const updateFood = async (id, food) => {
   return true;
 };
 
+/**
+ * Creates a new food item.
+ *
+ * @param {number} restaurantId Restaurant ID.
+ * @param {Object} food Food data.
+ * @returns {Promise<Object>} Returns the created food ID.
+ */
+
 const addFood = async (restaurantId, food) => {
   const [result] = await promisePool.execute(
     `
@@ -203,5 +211,10 @@ const addFood = async (restaurantId, food) => {
   };
 };
 
-export { listFoodsByRestaurant, likeFoodItem, removeFoodByRestaurant, updateFood, addFood };
-
+export {
+  listFoodsByRestaurant,
+  likeFoodItem,
+  removeFoodByRestaurant,
+  updateFood,
+  addFood,
+};

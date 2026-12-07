@@ -19,7 +19,7 @@ const getAnnouncementsById = async (req, res, next) => {
 
     res.json({
       message: "Tiedotteet:",
-      data: announcements ?? [],
+      data: announcements,
     });
   } catch (error) {
     next(error);

@@ -1,10 +1,17 @@
 import {
   listFoodsByRestaurant,
   likeFoodItem,
+  listFavoriteFoods,
+  unlikeFoodItem,
   removeFoodByRestaurant,
   updateFood,
   addFood,
 } from "./menu-model.js";
+
+const getAuthenticatedUserId = (res) => {
+  const userId = res.locals.user?.user_id;
+  return Number.isInteger(userId) && userId > 0 ? userId : null;
+};
 
 /**
  * Get a restaurant's menu, optionally filtered by dietary restriction.
@@ -59,29 +66,77 @@ const getMenuByRestaurant = async (req, res) => {
 /**
  * Add a food item to a user's list of favorite foods.
  *
- * @param {import("express").Request} req Express request containing the food ID and user ID.
+ * @param {import("express").Request} req Express request containing the food ID.
  * @param {import("express").Response} res Express response.
- * @returns {Promise<void>} Resolves after sending the response.
+ * @param {import("express").NextFunction} next Express next function.
+ * @returns {Promise<void>} Resolves after sending the response or forwarding an error.
  */
-const postLikeFood = async (req, res) => {
+const postLikeFood = async (req, res, next) => {
   try {
     const foodId = Number(req.params.foodId);
-    const userId = Number(req.body.userId);
+    const userId = getAuthenticatedUserId(res);
 
     if (!Number.isInteger(foodId) || foodId <= 0) {
       return res.status(400).json({ message: "Virheellinen ruoka-ID" });
     }
-
-    if (!Number.isInteger(userId) || userId <= 0) {
-      return res.status(400).json({ message: "Virheellinen käyttäjä-ID" });
+    if (userId === null) {
+      return res.status(403).json({ message: "Kirjaudu käyttäjätilillä." });
     }
 
     await likeFoodItem(foodId, userId);
 
-    res.json({ message: "Ruoka lisätty suosikkeihin" });
-  } catch (err) {
-    console.error("Error liking food item:", err);
-    res.status(500).json({ message: "Virhe lisättäessä ruokaa suosikkeihin" });
+    res.status(201).json({ message: "Ruoka lisätty suosikkeihin" });
+  } catch (error) {
+    next(error);
+  }
+};
+
+/**
+ * Gets the authenticated user's favorite foods.
+ *
+ * @param {import("express").Request} req Express request.
+ * @param {import("express").Response} res Express response.
+ * @param {import("express").NextFunction} next Express next function.
+ * @returns {Promise<void>} Resolves after sending the response or forwarding an error.
+ */
+const getFavoriteFoods = async (req, res, next) => {
+  try {
+    const userId = getAuthenticatedUserId(res);
+    if (userId === null) {
+      return res.status(403).json({ message: "Kirjaudu käyttäjätilillä." });
+    }
+
+    const foods = await listFavoriteFoods(userId);
+    res.json({ message: "Suosikkiruoat", data: foods });
+  } catch (error) {
+    next(error);
+  }
+};
+
+/**
+ * Removes a food from the authenticated user's favorites.
+ *
+ * @param {import("express").Request} req Express request containing the food ID.
+ * @param {import("express").Response} res Express response.
+ * @param {import("express").NextFunction} next Express next function.
+ * @returns {Promise<void>} Resolves after sending the response or forwarding an error.
+ */
+const deleteFavoriteFood = async (req, res, next) => {
+  try {
+    const foodId = Number(req.params.foodId);
+    const userId = getAuthenticatedUserId(res);
+
+    if (!Number.isInteger(foodId) || foodId <= 0) {
+      return res.status(400).json({ message: "Virheellinen ruoka-ID" });
+    }
+    if (userId === null) {
+      return res.status(403).json({ message: "Kirjaudu käyttäjätilillä." });
+    }
+
+    await unlikeFoodItem(foodId, userId);
+    res.json({ message: "Ruoka poistettu suosikeista" });
+  } catch (error) {
+    next(error);
   }
 };
 
@@ -180,6 +235,8 @@ const addFoodByRestaurant = async (req, res, next) => {
 export {
   getMenuByRestaurant,
   postLikeFood,
+  getFavoriteFoods,
+  deleteFavoriteFood,
   removeFoodFromRestaurantById,
   updateFoodById,
   addFoodByRestaurant,

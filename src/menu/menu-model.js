@@ -64,9 +64,43 @@ const listFoodsByRestaurant = async (restaurantId, restrictionCode = null) => {
  * @throws {Error} If the database query fails.
  */
 const likeFoodItem = async (foodId, userId) => {
-  const sql = `INSERT INTO user_favourite_food (user_id, food_id) VALUES (?, ?)`;
+  const sql = `INSERT INTO User_favourite_Food (user_id, food_id) VALUES (?, ?)`;
   const params = [userId, foodId];
   await promisePool.query(sql, params);
+};
+
+/**
+ * Fetch a user's favorite foods.
+ *
+ * @param {number} userId ID of the user whose favorites are requested.
+ * @returns {Promise<Array<Object>>} Favorite food rows.
+ */
+const listFavoriteFoods = async (userId) => {
+  const [rows] = await promisePool.execute(
+    `SELECT f.food_id, f.name_fi, f.name_eng, f.description_fi,
+            f.description_eng, f.price, f.image_url, f.category_id
+     FROM User_favourite_Food uff
+     JOIN Food f ON f.food_id = uff.food_id
+     WHERE uff.user_id = ?
+     ORDER BY f.name_fi`,
+    [userId],
+  );
+  return rows;
+};
+
+/**
+ * Remove a food from a user's favorites.
+ *
+ * @param {number} foodId ID of the food to remove.
+ * @param {number} userId ID of the user removing the favorite.
+ * @returns {Promise<void>} Resolves when the favorite is removed.
+ */
+const unlikeFoodItem = async (foodId, userId) => {
+  await promisePool.execute(
+    `DELETE FROM User_favourite_Food
+     WHERE user_id = ? AND food_id = ?`,
+    [userId, foodId],
+  );
 };
 
 /**
@@ -217,6 +251,8 @@ const addFood = async (restaurantId, food) => {
 export {
   listFoodsByRestaurant,
   likeFoodItem,
+  listFavoriteFoods,
+  unlikeFoodItem,
   removeFoodByRestaurant,
   updateFood,
   addFood,

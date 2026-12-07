@@ -8,6 +8,7 @@ import {
   putOrderStatus,
   getOrdersByStatus,
 } from "./order-controller.js";
+import { authenticateTokenOptional } from "../middlewares/authentication.js";
 
 const orderRouter = express.Router();
 
@@ -15,6 +16,7 @@ const orderRouter = express.Router();
 orderRouter
   .route("/")
   .post(
+    authenticateTokenOptional,
     body("restaurantId").optional().isNumeric(),
     body("restaurant_id").optional().isNumeric(),
     body("totalPrice").optional().isFloat({ min: 0 }),

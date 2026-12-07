@@ -7,10 +7,10 @@ import announcementRouter from "./announcement/announcement-routes.js";
 import userRouter from "./user/user-routes.js";
 import discountRouter from "./discount/discount-routes.js";
 import orderRouter from "./orders/order-routes.js";
+import statusRouter from "./status/status-routes.js";
 
 const router = express.Router();
 
-// bind base url for all restaurant routes to restaurantRouter
 router.use("/restaurants", restaurantRouter);
 
 router.use("/auth", authRouter);
@@ -27,7 +27,6 @@ router.use("/discounts", discountRouter);
 
 router.use("/orders", orderRouter);
 
-// TODO: use userRouter for all /users endpoints
-//router.use("/users", userRouter);
+router.use("/status", statusRouter);
 
 export default router;

@@ -54,7 +54,6 @@ orderRouter
     getOrdersByStatus,
   );
 
-
 orderRouter
   .route("/toHistory/:orderId")
   .post(

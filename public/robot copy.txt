@@ -1,6 +1,0 @@
-
-User-agent: *
-Allow: /
-
-# Sitemap: https://YOUR-DOMAIN.fi/sitemap.xml
-# Sitemap: https://kevatkaaryle.fi/sitemap.xml

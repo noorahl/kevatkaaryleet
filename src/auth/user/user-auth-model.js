@@ -10,7 +10,7 @@ const addUser = async (user) => {
   const { username, email, password } = user;
 
   const sql =
-    "INSERT INTO user (username, email, password_hash) VALUES (?, ?, ?)";
+    "INSERT INTO User (username, email, password_hash) VALUES (?, ?, ?)";
 
   const values = [username, email, password];
 
@@ -30,7 +30,7 @@ const addUser = async (user) => {
  * @returns {Promise<Object|false>} User object or false if insertion fails.
  */
 const findUserByUsername = async (user) => {
-  const sql = `SELECT * FROM user WHERE username = ?`;
+  const sql = `SELECT * FROM User WHERE username = ?`;
 
   const value = [user];
 
@@ -49,7 +49,7 @@ const findUserByUsername = async (user) => {
  * @returns {Promise<boolean>} Whether the username exists.
  */
 const checkIfUsernameExists = async (username) => {
-  const sql = `SELECT * FROM user WHERE username = ?`;
+  const sql = `SELECT * FROM User WHERE username = ?`;
 
   const value = [username];
 
@@ -69,7 +69,7 @@ const checkIfUsernameExists = async (username) => {
  * @returns {Promise<Object|false>} User object or false if insertion fails.
  */
 const findUserById = async (userId) => {
-  const sql = `SELECT * FROM user WHERE user_id = ?`;
+  const sql = `SELECT * FROM User WHERE user_id = ?`;
 
   const value = [userId];
 

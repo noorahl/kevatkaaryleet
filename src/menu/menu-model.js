@@ -28,7 +28,9 @@ const listFoodsByRestaurant = async (restaurantId, restrictionCode = null) => {
       f.*,
       fc.name_fi AS category_name_fi,
       fc.name_eng AS category_name_eng,
-      GROUP_CONCAT(DISTINCT r.code ORDER BY r.restriction_id SEPARATOR ',') AS restrictions
+      GROUP_CONCAT(DISTINCT r.code ORDER BY r.restriction_id SEPARATOR ',') AS restrictions,
+      MIN(fd.discounted_price) AS discounted_price,
+      MIN(d.title) AS discount_title
     FROM Food f
     INNER JOIN Restaurant_Food rf
       ON f.food_id = rf.food_id
@@ -38,6 +40,14 @@ const listFoodsByRestaurant = async (restaurantId, restrictionCode = null) => {
       ON f.food_id = fr.food_id
     LEFT JOIN Restrictions r
       ON fr.restriction_id = r.restriction_id
+    LEFT JOIN Food_Discounts fd
+      ON f.food_id = fd.food_id
+    LEFT JOIN Discounts d
+      ON d.discount_id = fd.discount_id
+      AND d.restaurant_id = rf.restaurant_id
+      AND d.is_active = TRUE
+      AND d.start_date <= NOW()
+      AND d.end_date >= NOW()
     WHERE rf.restaurant_id = ?
     GROUP BY
       f.food_id,
@@ -49,10 +59,33 @@ const listFoodsByRestaurant = async (restaurantId, restrictionCode = null) => {
 
   const [rows] = await promisePool.query(sql, params);
 
-  return rows.map((row) => ({
-    ...row,
-    restrictions: row.restrictions ? row.restrictions.split(",") : [],
-  }));
+  return rows.map((row) => {
+    const originalPrice = Number(row.price);
+    const discountedPrice =
+      row.discounted_price === null ? null : Number(row.discounted_price);
+    const isDiscounted = discountedPrice !== null;
+    const discountPercentage =
+      isDiscounted && originalPrice > 0
+        ? Math.round((1 - discountedPrice / originalPrice) * 100)
+        : null;
+
+    return {
+      ...row,
+      price: isDiscounted ? discountedPrice : originalPrice,
+      original_price: originalPrice,
+      discounted_price: discountedPrice,
+      effective_price: isDiscounted ? discountedPrice : originalPrice,
+      is_discounted: isDiscounted,
+      discount_title: row.discount_title ?? null,
+      discount_badge: isDiscounted
+        ? row.discount_title
+          ? `Alennus - ${row.discount_title}`
+          : "Alennettu"
+        : null,
+      discount_percentage: discountPercentage,
+      restrictions: row.restrictions ? row.restrictions.split(",") : [],
+    };
+  });
 };
 
 /**
@@ -78,14 +111,47 @@ const likeFoodItem = async (foodId, userId) => {
 const listFavoriteFoods = async (userId) => {
   const [rows] = await promisePool.execute(
     `SELECT f.food_id, f.name_fi, f.name_eng, f.description_fi,
-            f.description_eng, f.price, f.image_url, f.category_id
+            f.description_eng, f.price, f.image_url, f.category_id,
+            fd.discounted_price, d.title AS discount_title
      FROM User_favourite_Food uff
      JOIN Food f ON f.food_id = uff.food_id
+     LEFT JOIN Food_Discounts fd
+       ON fd.food_id = f.food_id
+     LEFT JOIN Discounts d
+       ON d.discount_id = fd.discount_id
+       AND d.is_active = TRUE
+       AND d.start_date <= NOW()
+       AND d.end_date >= NOW()
      WHERE uff.user_id = ?
      ORDER BY f.name_fi`,
     [userId],
   );
-  return rows;
+  return rows.map((row) => {
+    const originalPrice = Number(row.price);
+    const discountedPrice =
+      row.discounted_price === null ? null : Number(row.discounted_price);
+    const isDiscounted = discountedPrice !== null;
+    const discountPercentage =
+      isDiscounted && originalPrice > 0
+        ? Math.round((1 - discountedPrice / originalPrice) * 100)
+        : null;
+
+    return {
+      ...row,
+      price: isDiscounted ? discountedPrice : originalPrice,
+      original_price: originalPrice,
+      discounted_price: discountedPrice,
+      effective_price: isDiscounted ? discountedPrice : originalPrice,
+      is_discounted: isDiscounted,
+      discount_title: row.discount_title ?? null,
+      discount_badge: isDiscounted
+        ? row.discount_title
+          ? `Alennus - ${row.discount_title}`
+          : "Alennettu"
+        : null,
+      discount_percentage: discountPercentage,
+    };
+  });
 };
 
 /**

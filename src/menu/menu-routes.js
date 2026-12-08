@@ -49,7 +49,9 @@ menuRouter
  * @apiSuccess {String} message Response message.
  * @apiSuccess {Object[]} data Foods matching the restaurant and optional
  *   restriction. Each item contains the food columns, `category_name_fi`,
- *   and `category_name_eng`.
+ *   `category_name_eng`, `original_price`, `effective_price`,
+ *   `discounted_price`, `is_discounted`, `discount_title`,
+ *   `discount_badge`, and `discount_percentage`.
  *
  * @apiError (400) InvalidRestaurantId The restaurant ID is not a positive
  *   integer.

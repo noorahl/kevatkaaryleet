@@ -9,7 +9,7 @@ import promisePool from "../../utils/database.js";
  * @throws {Error} If the database query fails.
  */
 const updateUserData = async (userId, userData) => {
-  const sql = `UPDATE user SET ? WHERE user_id = ?`;
+  const sql = `UPDATE User SET ? WHERE user_id = ?`;
   const params = [userData, userId];
   await promisePool.query(sql, params);
 };

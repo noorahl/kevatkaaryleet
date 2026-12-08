@@ -2,10 +2,14 @@ import express from "express";
 import router from "./index.js";
 import cors from "cors";
 import { errorHandler } from "./middlewares/error-handlers.js";
-
 const hostname = "127.0.0.1";
 const port = 3000;
 const app = express();
+
+/**
+ * Serves static files from the public directory.
+ */
+app.use(express.static("public"));
 
 // for order testing, allows to send orders from localhost
 const allowedOrigins = [
@@ -35,12 +39,6 @@ app.use(
     allowedHeaders: ["Content-Type", "Authorization"],
   }),
 );
-
-/**
- * Serves static files from the public directory.
- */
-
-app.use(express.static("public"));
 
 /**
  * Parses incoming JSON requests.

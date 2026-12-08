@@ -183,7 +183,7 @@ const updateFoodById = async (req, res, next) => {
   try {
     const foodData = {
       ...req.body,
-      image_url: req.file ? "/images/" + req.file.filename : null,
+      image_url: req.file ? "/images/" + req.file.filename : req.body.image_url,
     };
 
     const food = await updateFood(req.params.foodId, foodData);

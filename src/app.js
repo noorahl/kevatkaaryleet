@@ -16,6 +16,11 @@ const allowedOrigins = [
   process.env.FRONTEND_URL,
 ].filter(Boolean);
 
+/**
+ * Configures Cross-Origin Resource Sharing (CORS).
+ * Allows requests only from approved frontend URLs.
+ */
+
 app.use(
   cors({
     origin: (origin, callback) => {
@@ -31,16 +36,35 @@ app.use(
   }),
 );
 
+/**
+ * Serves static files from the public directory.
+ */
+
 app.use(express.static("public"));
+
+/**
+ * Parses incoming JSON requests.
+ */
 
 app.use(express.json());
 
-// Ohjataan kaikki /api/v1/-alkuiset pyynnöt apin router middlewarelle (api/index.js)
+/**
+ * Routes all API requests beginning with /api/v1
+ * to the application's main router.
+ */
+
 app.use("/api/v1", router);
+
+/**
+ * Error handling middleware.
+ */
 
 app.use(errorHandler);
 
-// käynnistään HTTP-palvelimen kuuntelemaan porttia
+/**
+ * Starts the HTTP server.
+ */
+
 app.listen(port, hostname, () => {
   console.log(`Server running at http://${hostname}:${port}/`);
 });

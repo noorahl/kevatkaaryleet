@@ -442,7 +442,7 @@ INSERT INTO Admin (password_hash, username, restaurant_id) VALUES
 ('$2b$12$YhJsX5Wgzeq9bo5ZVY1nCuC4g52295qjnThIx0YtiFnDeX9D50Uq6', 'admin4', 4),
 ('$2b$12$xV9.9/I/sny83lYgAGOAQeSYgqMiuXJ.RxE3xmM.zfOiW0ufuVIUG', 'admin5', 5);
 
-INSERT INTO announcement (title, content, announcement_date, restaurant_id) VALUES
+INSERT INTO Announcement (title, content, announcement_date, restaurant_id) VALUES
 ('Kevätkääryle nettisivut ja -tilaus ovat nyt auki!', 'Tilaa maukkaat ruoat Kevätkääryleestä suoraan kotisohvallesi uuden sivustomme kautta.', '2026.07.03', 1),
 ('Kevätkääryle nettisivut ja -tilaus ovat nyt auki!', 'Tilaa maukkaat ruoat Kevätkääryleestä suoraan kotisohvallesi uuden sivustomme kautta.', '2026.07.03', 2),
 ('Kevätkääryle nettisivut ja -tilaus ovat nyt auki!', 'Tilaa maukkaat ruoat Kevätkääryleestä suoraan kotisohvallesi uuden sivustomme kautta.', '2026.07.03', 3),

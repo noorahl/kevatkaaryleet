@@ -355,7 +355,7 @@ INSERT INTO Restaurant (info_text_fi, info_text_eng, phone_number, name, address
   '040 9913146',
   'Kevätkääryle Espoo',
   'Leppävaarankatu 3, 02600 Espoo',
-  'kevätkääryleEspoo@gmail.com',
+  'kevatkaaryleEspoo@gmail.com',
   'ma-pe klo 10-20 la-su 12-20'
 ),
 (
@@ -364,7 +364,7 @@ INSERT INTO Restaurant (info_text_fi, info_text_eng, phone_number, name, address
   '040 8724534',
   'Kevätkääryle Helsinki',
   'Urho Kekkosen katu 1, 00100 Helsinki',
-  'kevätkääryleHelsinki@gmail.com',
+  'kevatkaaryleHelsinki@gmail.com',
   'ma-pe klo 11-20 la klo 12-20 su klo 12-18'
 ),
 (
@@ -373,7 +373,7 @@ INSERT INTO Restaurant (info_text_fi, info_text_eng, phone_number, name, address
   '040 4467644',
   'Kevätkääryle Tampere',
   'Vuolteenkatu 1, 33100 Tampere',
-  'kevätkääryleTampere@gmail.com',
+  'kevatkaaryleTampere@gmail.com',
   'ma-pe klo 10-20 la-su klo 12-22'
 ),
 (
@@ -382,7 +382,7 @@ INSERT INTO Restaurant (info_text_fi, info_text_eng, phone_number, name, address
   '040 5793274',
   'Kevätkääryle Oulu',
   'Isokatu 25, 90100 Oulu',
-  'kevätkääryleOulu@gmail.com',
+  'kevatkaaryleOulu@gmail.com',
   'ma-pe klo 10-20 la klo 12-20 su suljettu'
 ),
 (
@@ -391,7 +391,7 @@ INSERT INTO Restaurant (info_text_fi, info_text_eng, phone_number, name, address
   '040 8838754',
   'Kevätkääryle Turku',
   'Yliopistonkatu 20, 20100 Turku',
-  'kevätkääryleTurku@gmail.com',
+  'kevatkaaryleTurku@gmail.com',
   'ma-pe klo 10-20 la-su 12-20'
 );
 

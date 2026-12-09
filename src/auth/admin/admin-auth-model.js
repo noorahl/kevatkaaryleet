@@ -7,7 +7,7 @@ import promisePool from "../../../utils/database.js";
  * @returns {Promise<Object|false>} Admin object or false if insertion fails.
  */
 const findAdminByUsername = async (username) => {
-  const sql = `SELECT * FROM admin WHERE username = ?`;
+  const sql = `SELECT * FROM Admin WHERE username = ?`;
 
   const value = [username];
 
@@ -27,7 +27,7 @@ const findAdminByUsername = async (username) => {
  * @returns {Promise<Object|false>} Admin object or false if insertion fails.
  */
 const findAdminById = async (adminId) => {
-  const sql = `SELECT * FROM admin WHERE admin_id = ?`;
+  const sql = `SELECT * FROM Admin WHERE admin_id = ?`;
 
   const value = [adminId];
 

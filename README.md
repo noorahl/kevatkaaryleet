@@ -1,6 +1,6 @@
-# Kevätkääryle
+# Ravintola Kevätkääryle
 
-## Ryhmän jäsenet
+## Kevätkääryleet-ryhmän jäsenet
 
 Noora Lappi,
 Unna Haitto,

@@ -154,7 +154,11 @@ Admin ei pääse käyttäjän näkymään, eikä tavallinen käyttäjä pääse 
 
 ## Sovelluksen testaus: Ylläpito näkymä
 
-osoite?
+Ylläpitäjän kirjautumissivulle ei ole linkkiä sivuston normaaleista näkymistä, jotta tavallinen käyttäjä ei eksy sinne vahingossa. Admin kirjautuu sisään kirjoittamalla selaimen osoiteriville sivuston juuriosoitteen perään `/admin/login`.
+
+Esimerkit:
+- `kevatkaarylesivusto.com/admin/login`
+- `localhost:3000/admin/login` (paikallisessa kehitysympäristössä)
 
 ### Kirjautuminen
 

@@ -46,9 +46,49 @@ npm run dev
 
 ## Toiminnallisuus
 
-## Sovelluksen testaus: Asiakas näkymä
+ Sivun ylätunnisteessa (header) on navigointi näkymien välillä. Vasemmasta yläkulmasta voi valita haluamansa ravintolan. Oikeasta yläkulmasta voi kirjautua/rekisteröityä, sekä päästä ostoskoriin.
 
-osoite?
+ Sivun alatunnisteessa (footer) on pikalinkkejä samoihin sivun näkymiin, sekä kuvitteelliset sosiaalisen median linkit.
+
+### Päänäkymät
+
+Kotisivulla: Näkyy valitun ravintolan yhteystiedot, sekä kartta ravintolan osoitteeseen. Kotisivulla näkyy myös kaikkien ravintoloiden väliset tarjouskampanjat, sekä ravintolakohtaiset tiedotteet.
+
+Menunäkymässä: Voi tarkastella valitsemansa ravintolan menua, sekä lisätä tuotteita ostoskoriin. 
+
+Seuraa tilausta-näkymässä: Käyttäjä voi seurata tilaustaan tilausnumerolla.
+
+Yhteystiedoissa: Näkyy kaikkien ravintoloiden yhteystiedot 
+
+### Sivunäkymät
+Kirjaudu sisään ja rekisteröidy-näkymässä:
+Käyttäjä voi kirjautua sisään jo olemassa olevilla tunnuksilla, tai rekisteröityä uusilla tunnuksilla. Rekisteröitymisen jälkeen sivu vie käyttäjän automaattisesti käyttäjän asetuksiin.
+
+Käyttäjän asetuksissa: Käyttäjä voi tarkastella, sekä muokata omia tietojaan, mukaan lukien etu-ja sukunimeä sekä osoitetta. Asetuksissa voi myös nähdä tähdellä merkatut suosikkiruoat.
+
+Ostoskorissa: Voidaan lisätä ja poistaa valittuja ruokia, täyttää osoitetiedot (jos on kirjutunut sisään ja täyttänyt yhteystiedot asetuksissa, tiedot voidaan täyttää automaattisesti) sekä maksaa ja vahvistaa tilauksen.
+
+Ylläpitäjän kirjautumisessa: Ylläpitäjä kirjautuu admin-sivuille käyttäjätunnuksella ja salasanalla. Admin-sivuille ei pääse käyttäjille tarkoitetun Kevätkääryle-sivun kautta, vaan sinne täytyy mennä omaa nettiosoitetta pitkin.
+
+Ylläpitäjän asetuksissa: Ylläpitäjä voi tarkastella ja muokata tilauksia, lisätä tiedotteita, lisätä tarjouskampanjoita sekä muokata oman ravintolansa ruokalistaa. Jokaisella ravintolalla on oma ylläpitäjä (ja kirjautumistunnukset).
+
+
+### Muita ominaisuuksia
+
+- Kartta on tehty OpenStreetMap + Nominatim API:lla Leafletin rinnalla
+- Jokaisella ravintolalla on oma ruokalista, tiedotteet, sekä ravintolan kuvaukset monipuolisuuden vahventamiseksi
+- Automaattinen uloskirjautuminen 30 minuutin käyttämättömyyden jälkeen yksityisyyden ja tietoturvan varmistamiseksi
+Admin ei pääse käyttäjän näkymään, eikä tavallinen käyttäjä pääse admin-asetuksiin.
+- Kirjautumaton admin ohjataan admin-kirjautumiseen, jos hän yrittää avata asetukset suoraan osoitteella
+- Kirjautumaton käyttäjä ohjataan kirjautumissivulle, jos hän yrittää avata käyttäjänäkymän
+- Sivu on toteutettu SPA-periaatteella: sivua ei ladata kokonaan uudelleen siirryttäessä näkymästä toiseen, parantaen käyttäjäkokemusta
+- Sivustolla on oma mobiilinäkymä, helpottaen sivujen käyttöä mobiililaitteilla
+- Sivut mukautuvat ruudun koon mukaan (pienemmillä näytöillä ylätunniste muotoutuu drop-down valikoksi)
+- Kotinäkymässä sekä kirjaudu sisään-näkymässä on ravintolan visuaaliseen ilmeeseen sopivia kuvia (kotinäkymästä pääsee menunäkymään klikkaamalla "Tilaa nyt!" kuvaa)
+- Kirjaudu sisään näkymässä kerrotaan eduista, joita saa rekisteröitymällä jäseneksi
+- Tarjouskampanjat tuodaan esille menussa punaisella "Alennettu" tekstillä, sekä alennuksen hintaero näytetään vanhan hinnan ylivetämisellä, uusi hinta vieressä.
+
+## Sovelluksen testaus: Asiakas näkymä
 
 ### Ravintolan toimipaikan vaihtaminen
 

@@ -14,7 +14,7 @@ Asiakkaat voivat tarkastella ravintolan ruokalistaa, yhteystietoja sekä tiedott
 
 Ylläpitäjille on oma hallintasivusto, jossa voidaan hallita ruokalistaa, tiedotteita, kampanjoita ja ravintoloiden yhteystietoja.
 
-Kohderyhmänä ovat kaikki, jotka pitävät kiinalaisesta ruoasta ja haluavat tilata ruokaa helposti kotiin.
+Kohderyhmänä ovat kaikki, jotka pitävät kiinalaisesta ruoasta, haluavat nähdä helposti valitsemansa ravintolan yhteys- ja reittitiedot sekä ruokalistan, ja haluavat tilata ruokaa helposti kotiin.
 
 ## Asennusohjeet
 
